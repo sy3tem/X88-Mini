@@ -1,0 +1,50 @@
+﻿name: Verify X88-Mini ophub image
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag holding the ophub x88pro13 image"
+        required: false
+        default: "x88mini-ophub-resolute-7.3.11"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out verification script
+        uses: actions/checkout@v6
+
+      - name: Install verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq device-tree-compiler xz-utils util-linux
+
+      - name: Download the x88pro13 ophub image from Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf artifacts verify-report.txt
+          mkdir -p artifacts
+          gh release download "${{ inputs.tag }}" --repo "$GITHUB_REPOSITORY" --pattern '*x88pro13*.img.gz' --dir artifacts
+          ls -lh artifacts
+
+      - name: Verify ophub image contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/verify-x88-ophub.sh artifacts | tee verify-report.txt
+
+      - name: Upload verification report and checksum to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          img="$(find artifacts -maxdepth 1 -type f -name '*x88pro13*.img.gz' | head -n 1)"
+          ( cd artifacts && sha256sum "$(basename "$img")" > "$(basename "$img").sha256" )
+          gh release upload "${{ inputs.tag }}" verify-report.txt "$img.sha256" --repo "$GITHUB_REPOSITORY" --clobber
