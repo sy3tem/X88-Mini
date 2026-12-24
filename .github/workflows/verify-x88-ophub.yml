@@ -1,4 +1,4 @@
-﻿name: Verify X88-Mini ophub image
+name: Verify X88-Mini ophub image
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       tag:
         description: "Release tag holding the ophub x88pro13 image"
         required: false
-        default: "x88mini-ophub-resolute-7.3.11"
+        default: "x88mini-ophub-resolute-7.3.11-dtb2"
 
 permissions:
   actions: read

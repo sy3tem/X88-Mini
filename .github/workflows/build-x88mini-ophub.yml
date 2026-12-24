@@ -53,7 +53,7 @@ jobs:
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         uses: ophub/upload-to-releases@main
         with:
-          tag: x88mini-ophub-resolute-7.3.11
+          tag: x88mini-ophub-resolute-7.3.11-dtb2
           artifacts: ${{ env.PACKAGED_OUTPUTPATH }}/*
           allow_updates: true
           remove_artifacts: false
@@ -61,9 +61,10 @@ jobs:
           make_latest: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            ### X88-Mini / X88PRO13 ophub image (Ubuntu 26.04 resolute, Linux 7.3.11 edge)
+            ### X88-Mini ophub image — DTB fix (Ubuntu 26.04 resolute, Linux 7.3.11 edge)
 
             - Built by applying the `X88-Mini` patch set to upstream `ophub/amlogic-s9xxx-armbian`.
+            - **Uses the X88 Mini stock DTB** (`my_tvbox.dtb`, model `X88PRO DDR4 V10`) instead of the X88 Pro 13 DTB, with SDIO reset-gpio / 50 MHz / SeekWave node added.
             - Ubuntu 26.04 LTS resolute, Linux 7.3.11-edge-rockchip64 (ophub kernel_rk35xx layout from `sy3tem/x88pro` kernel_rk35xx release).
             - Includes in-tree SWT6621S (LGX6521S) SDIO WiFi/BT driver modules and firmware in `/lib/firmware/seekwave`.
             - Includes the earlier X88PRO13 customizations: root login policy, Docker (docker.1ms.run mirror), Nezha Agent.

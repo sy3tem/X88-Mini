@@ -97,8 +97,18 @@ sudo cat "$BOOT/armbianEnv.txt" || true
 DTB="$BOOT/dtb/rockchip/rk3528-x88pro13.dtb"
 if sudo test -s "$DTB"; then
   ok "dtb exists: rk3528-x88pro13.dtb"
-  echo "model: $(fdtget -t s "$DTB" / model 2>&1 || true)"
-  echo "compatible: $(fdtget -t s "$DTB" / compatible 2>&1 || true)"
+  model="$(fdtget -t s "$DTB" / model 2>&1 || true)"
+  echo "model: $model"
+  case "$model" in
+    *"X88PRO DDR4 V10"*) ok "X88 Mini stock DTB model" ;;
+    *) bad "unexpected DTB model: $model" ;;
+  esac
+  compat="$(fdtget -t s "$DTB" / compatible 2>&1 || true)"
+  echo "compatible: $compat"
+  case "$compat" in
+    *rockchip,rk3528-hugsun-x88pro-ddr4-v10*) ok "X88 Mini stock DTB compatible" ;;
+    *) bad "unexpected DTB compatible: $compat" ;;
+  esac
   rgres="$(fdtget -t x "$DTB" /sdio-pwrseq reset-gpios 2>&1 || true)"
   echo "sdio-pwrseq reset-gpios: $rgres"
   case "$rgres" in
