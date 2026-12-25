@@ -1,4 +1,4 @@
-name: Build X88-Mini ophub image (resolute, 7.3)
+name: Build X88-Mini ophub image (resolute, 6.12)
 
 on:
   workflow_dispatch:
@@ -30,17 +30,18 @@ jobs:
             echo "== applying $p"
             git apply --binary --whitespace=nowarn "$p"
           done
-          grep '^r707' build-armbian/armbian-files/common-files/etc/model_database.conf
+          grep -E '^r710' build-armbian/armbian-files/common-files/etc/model_database.conf | grep -F ':X88-Mini'
+          grep -E '^r710' build-armbian/armbian-files/common-files/etc/model_database.conf | grep -F ':x88mini'
 
-      - name: Rebuild Armbian with patched ophub (x88pro13, resolute, 7.3.y)
+      - name: Rebuild Armbian with patched ophub (x88mini, resolute, 6.12.y)
         uses: ./ophub
         with:
           build_target: armbian
           armbian_path: https://github.com/ophub/amlogic-s9xxx-armbian/releases/download/Armbian_resolute_arm64_server_2026.12/Armbian_26.11.0-trunk_resolute_arm64_6.18.66.img.gz
-          armbian_board: x88pro13
-          kernel_repo: sy3tem/x88pro
+          armbian_board: x88mini
+          kernel_repo: ophub/kernel
           kernel_usage: stable
-          armbian_kernel: 7.3.y
+          armbian_kernel: 6.12.y
           auto_kernel: true
           armbian_fstype: ext4
           builder_name: ophub
@@ -53,7 +54,7 @@ jobs:
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         uses: ophub/upload-to-releases@main
         with:
-          tag: x88mini-ophub-resolute-7.3.11-dtb2
+          tag: x88mini-ophub-resolute-6.12.81
           artifacts: ${{ env.PACKAGED_OUTPUTPATH }}/*
           allow_updates: true
           remove_artifacts: false
@@ -61,13 +62,15 @@ jobs:
           make_latest: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            ### X88-Mini ophub image — DTB fix (Ubuntu 26.04 resolute, Linux 7.3.11 edge)
+            ### X88-Mini ophub image — Linux 6.12.81 (Ubuntu 26.04 resolute)
 
+            - **X88-Mini board profile**: `MODEL_ID=r710`, `MODEL_NAME=X88-Mini`, `BOARD=x88mini`, `FDTFILE=rk3528-x88mini.dtb`; the image filename uses `x88mini`.
             - Built by applying the `X88-Mini` patch set to upstream `ophub/amlogic-s9xxx-armbian`.
-            - **Uses the X88 Mini stock DTB** (`my_tvbox.dtb`, model `X88PRO DDR4 V10`) instead of the X88 Pro 13 DTB, with SDIO reset-gpio / 50 MHz / SeekWave node added.
-            - Ubuntu 26.04 LTS resolute, Linux 7.3.11-edge-rockchip64 (ophub kernel_rk35xx layout from `sy3tem/x88pro` kernel_rk35xx release).
-            - Includes in-tree SWT6621S (LGX6521S) SDIO WiFi/BT driver modules and firmware in `/lib/firmware/seekwave`.
-            - Includes the earlier X88PRO13 customizations: root login policy, Docker (docker.1ms.run mirror), Nezha Agent.
-            - Default username: `root`; root password follows the earlier X88PRO13 customization.
+            - **Uses the X88 Mini stock DTB** (root `model = X88-Mini`, stock compatible `rockchip,rk3528-hugsun-x88pro-ddr4-v10`) with SDIO reset-gpio / 50 MHz / SeekWave node added.
+            - Kernel: **Linux 6.12.81-rk35xx-ophub** from `ophub/kernel` (`kernel_rk35xx`), using model kernel tag `rk35xx/6.12.y`.
+            - SWT6621S (LGX6521S) WiFi/BT driver built as DKMS modules for 6.12; firmware in `/lib/firmware/seekwave`; modules listed in `/etc/modules-load.d/swt6621s.conf`.
+            - Root login shell is `/bin/bash`; hostname is `X88-Mini`; root password follows the earlier X88 custom settings.
+            - Includes the earlier customizations: Docker (`docker.1ms.run` mirror), Nezha Agent.
+            - Default username: `root`.
             - Install command: `armbian-install`; update command: `armbian-update`.
             - Hardware boot/WiFi testing is still required.

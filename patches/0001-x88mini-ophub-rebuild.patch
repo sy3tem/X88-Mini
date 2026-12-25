@@ -1,25 +1,37 @@
 diff --git a/build-armbian/armbian-files/common-files/etc/model_database.conf b/build-armbian/armbian-files/common-files/etc/model_database.conf
-index 2bdf6d281cc6950c14120a8bf8a050633669c11a..883ff47a700fb56fd76112633cc2e9a573f49fd0 100644
+index 2bdf6d281cc6950c14120a8bf8a050633669c11a..013a333b20aa4ac413451d6d2e1d937cf2cab7b8 100644
 --- a/build-armbian/armbian-files/common-files/etc/model_database.conf
 +++ b/build-armbian/armbian-files/common-files/etc/model_database.conf
-@@ -449,7 +449,7 @@ r704    :HK1-Rbox-K8S                                  :rk3528   :rk3528-hk1-rbo
- r705    :HT2                                           :rk3528   :rk3528-ht2.dtb                           :NA                           :NA                                  :bootloader.bin                  :2GB/4GB-LPDDR4,32/64G-eMMC,TF,1Gb-Nic      :stable/6.18.y         :rockchip    :rk3528       :armbianEnv.txt  :xf110,xf110119,ruichi1978                            :ht2                       :yes
- #-------+----------------------------------------------+---------+-----------------------------------------+-----------------------------+------------------------------------+--------------------------------+-------------------------------------------+----------------------+------------+-------------+----------------+-----------------------------------------------------+--------------------------+----------
- r706    :Inspur-CD1000-Cloud-PC                        :rk3528   :rk3528-cd1000.dtb                        :NA                           :NA                                  :bootloader.bin                  :2GB-LPDDR4,32-eMMC,TF,100Mb-Nic            :rk35xx/all            :rockchip    :rk3528       :armbianEnv.txt  :LSP0123,YukMingLaw                                   :cd1000                    :yes
--r707    :P51(X88-Pro-13)                               :rk3528   :rk3528-x88pro13.dtb                      :NA                           :NA                                  :bootloader.bin                  :4GB-DDR4,128GB-eMMC,TF,1Gb-Nic             :rk35xx/all            :rockchip    :rk3528       :armbianEnv.txt  :xyzphp                                               :x88pro13                  :yes
-+r707    :P51(X88-Pro-13)                               :rk3528   :rk3528-x88pro13.dtb                      :NA                           :NA                                  :bootloader.bin                  :4GB-DDR4,128GB-eMMC,TF,1Gb-Nic             :rk35xx/7.3.y         :rockchip    :rk3528       :armbianEnv.txt  :xyzphp                                               :x88pro13                  :yes
+@@ -452,6 +452,7 @@ r706    :Inspur-CD1000-Cloud-PC                        :rk3528   :rk3528-cd1000.
+ r707    :P51(X88-Pro-13)                               :rk3528   :rk3528-x88pro13.dtb                      :NA                           :NA                                  :bootloader.bin                  :4GB-DDR4,128GB-eMMC,TF,1Gb-Nic             :rk35xx/all            :rockchip    :rk3528       :armbianEnv.txt  :xyzphp                                               :x88pro13                  :yes
  r708    :XingYiCloud                                   :rk3528   :rk3528-xingyicloud.dtb                   :NA                           :NA                                  :bootloader.bin                  :4GB-DDR4,128GB-eMMC,1Gb-Nic                :stable/6.18.y         :rockchip    :rk3528       :armbianEnv.txt  :w2035                                                :xingyicloud               :yes
  r709    :P52(VNPT-MyTV-Net-1)                          :rk3528   :rk3528-mytv-net1.dtb                     :NA                           :NA                                  :bootloader.bin                  :4GB-DDR4,32GB-eMMC,TF,100Mb-Nic            :rk35xx/6.1.y          :rockchip    :rk3528       :armbianEnv.txt  :lequan81                                             :mytv-net1                 :yes
++r710    :X88-Mini                                      :rk3528   :rk3528-x88mini.dtb                       :NA                           :NA                                  :bootloader.bin                  :4GB-DDR4,32/64GB-eMMC,TF,1Gb-Nic           :rk35xx/6.12.y         :rockchip    :rk3528       :armbianEnv.txt  :sy3tem                                               :x88mini                   :yes
  
+ 
+ # Rockchip RK3576 Family
 diff --git a/rebuild b/rebuild
-index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..90e9e385a2de45cfc8682f64d01c6a02b151e3d5 100755
+index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..8363960786171343007b34d83d7c5b6f4116922e 100755
 --- a/rebuild
 +++ b/rebuild
-@@ -950,6 +950,11 @@ replace_kernel() {
+@@ -819,6 +819,12 @@ make_image() {
+     # Write the specific bootloader for [ Rockchip ] boxes
+     [[ "${PLATFORM}" == "rockchip" ]] && {
+         bootloader_path="${uboot_path}/${PLATFORM}/${board}"
++        # ophub/u-boot has no separate x88mini entry; use the shared RK3528
++        # bootloader currently published under the X88 Pro 13 board name.
++        if [[ "${board}" == "x88mini" && ! -f "${bootloader_path}/${BOOTLOADER_IMG}" &&
++              -f "${uboot_path}/${PLATFORM}/x88pro13/${BOOTLOADER_IMG}" ]]; then
++            bootloader_path="${uboot_path}/${PLATFORM}/x88pro13"
++        fi
+         if [[ -n "${BOOTLOADER_IMG}" && -f "${bootloader_path}/${BOOTLOADER_IMG}" ]] &&
+             [[ -n "${MAINLINE_UBOOT}" && -f "${bootloader_path}/${MAINLINE_UBOOT}" ]] &&
+             [[ -n "${TRUST_IMG}" && -f "${bootloader_path}/${TRUST_IMG}" ]]; then
+@@ -950,6 +956,11 @@ replace_kernel() {
      # 02. For /boot/dtb/${PLATFORM}/*
      [[ -d "${tag_bootfs}/dtb/${PLATFORM}" ]] || mkdir -p ${tag_bootfs}/dtb/${PLATFORM}
      tar --no-same-owner -mxzf "${kernel_dtb}" -C "${tag_bootfs}/dtb/${PLATFORM}" || error_msg "Failed to extract DTB files."
-+    # Board-specific dtbs win over the kernel dtb set: rk3528-x88pro13 is not in the
++    # Board-specific dtbs win over the kernel dtb set: rk3528-x88mini is not in the
 +    # upstream set. Our copy carries the SDIO reset-gpios, 50MHz SDIO and SeekWave node.
 +    if [[ -d "${different_bootfs}/dtb/${PLATFORM}" ]]; then
 +        cp -f "${different_bootfs}/dtb/${PLATFORM}"/*.dtb "${tag_bootfs}/dtb/${PLATFORM}/" 2>/dev/null || true
@@ -27,7 +39,7 @@ index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..90e9e385a2de45cfc8682f64d01c6a02
      [[ "${PLATFORM}" == "rockchip" ]] && ln -sfn dtb ${tag_bootfs}/dtb-${kernel_name}
      [[ "$(ls ${tag_bootfs}/dtb/${PLATFORM} -l 2>/dev/null | grep "^-" | wc -l)" -ge "2" ]] || error_msg "/boot/dtb/${PLATFORM} files is missing."
  
-@@ -963,7 +968,7 @@ replace_kernel() {
+@@ -963,7 +974,7 @@ replace_kernel() {
      # 04. For /usr/lib/modules/${kernel_name}
      tar --no-same-owner -mxzf "${kernel_modules}" -C "${tag_rootfs}/usr/lib/modules" || error_msg "Failed to extract kernel modules."
      (cd ${tag_rootfs}/usr/lib/modules/${kernel_name}/ && rm -f build source 2>/dev/null && ln -sf /usr/src/${header_path} build)
@@ -36,35 +48,35 @@ index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..90e9e385a2de45cfc8682f64d01c6a02
  
      # Special procedures for flashing specific boards
      [[ "${adjust_kernel_files}" == "yes" ]] && adjust_kernel_files_cmd
-@@ -1361,6 +1366,33 @@ refactor_rootfs() {
+@@ -1361,6 +1372,33 @@ refactor_rootfs() {
      [[ "${PLATFORM}" == "amlogic" ]] && release_lines+=("UBOOT_OVERLOAD='${UBOOT_OVERLOAD}'")
      printf '%s\n' "${release_lines[@]}" >>${ophub_release_file}
  
 +    # Board-level rootfs customization: login policy, docker, nezha, SWT6621S DKMS.
-+    if [[ -f "usr/local/sbin/x88pro13-customize.sh" ]]; then
++    if [[ -f "usr/local/sbin/x88mini-customize.sh" ]]; then
 +        process_msg "Customizing [ ${board} ] rootfs (login policy, docker, nezha, SWT6621S DKMS)."
-+        cp -f "usr/local/sbin/x88pro13-customize.sh" "${tag_rootfs}/tmp/.x88-customize.sh"
++        cp -f "usr/local/sbin/x88mini-customize.sh" "${tag_rootfs}/tmp/.x88-customize.sh"
 +        chmod +x "${tag_rootfs}/tmp/.x88-customize.sh"
 +        mount --bind /dev "${tag_rootfs}/dev" 2>/dev/null || true
 +        mount --bind /dev/pts "${tag_rootfs}/dev/pts" 2>/dev/null || true
 +        mount -t proc proc "${tag_rootfs}/proc" 2>/dev/null || true
 +        mount -t sysfs sysfs "${tag_rootfs}/sys" 2>/dev/null || true
-+        if ! chroot "${tag_rootfs}" /usr/bin/bash /tmp/.x88-customize.sh >"/tmp/x88pro13-customize.log" 2>&1; then
-+            cat "/tmp/x88pro13-customize.log" || true
++        if ! chroot "${tag_rootfs}" /usr/bin/bash /tmp/.x88-customize.sh >"/tmp/x88mini-customize.log" 2>&1; then
++            cat "/tmp/x88mini-customize.log" || true
 +            umount "${tag_rootfs}/sys" 2>/dev/null || true
 +            umount "${tag_rootfs}/proc" 2>/dev/null || true
 +            umount "${tag_rootfs}/dev/pts" 2>/dev/null || true
 +            umount "${tag_rootfs}/dev" 2>/dev/null || true
-+            error_msg "X88PRO13 rootfs customization failed (see log above)."
++            error_msg "X88-Mini rootfs customization failed (see log above)."
 +        fi
 +        umount "${tag_rootfs}/sys" 2>/dev/null || true
 +        umount "${tag_rootfs}/proc" 2>/dev/null || true
 +        umount "${tag_rootfs}/dev/pts" 2>/dev/null || true
 +        umount "${tag_rootfs}/dev" 2>/dev/null || true
-+        rm -f "${tag_rootfs}/tmp/.x88-customize.sh" "usr/local/sbin/x88pro13-customize.sh" \
-+              "etc/systemd/system/x88pro13-customize.service" \
-+              "etc/systemd/system/multi-user.target.wants/x88pro13-customize.service" \
-+              "var/lib/x88pro13-customize.done" "root/x88pro13-customize.log"
++        rm -f "${tag_rootfs}/tmp/.x88-customize.sh" "usr/local/sbin/x88mini-customize.sh" \
++              "etc/systemd/system/x88mini-customize.service" \
++              "etc/systemd/system/multi-user.target.wants/x88mini-customize.service" \
++              "var/lib/x88mini-customize.done" "root/x88mini-customize.log"
 +    fi
 +
      sync && sleep 3

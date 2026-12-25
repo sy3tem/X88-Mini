@@ -1,4 +1,13 @@
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_DRAM_SDIO.bin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_DRAM_SDIO.bin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/etc/modules-load.d/swt6621s.conf b/build-armbian/armbian-files/different-files/x88mini/rootfs/etc/modules-load.d/swt6621s.conf
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c1390b52734a7c1167869a0abacc6115e833d26
+--- /dev/null
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/etc/modules-load.d/swt6621s.conf
+@@ -0,0 +1,3 @@
++skw_sdio_lite
++swt6621s_wifi
++skwbt
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_DRAM_SDIO.bin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_DRAM_SDIO.bin
 new file mode 100644
 index 0000000000000000000000000000000000000000..b0c7e2c2a784caabff90ba6c9d0f5b1b2ad7a899
 GIT binary patch
@@ -1159,7 +1168,7 @@ w=w03@Okew5b?qBlCkkD;jz@!Av#UYTs@T<~rLDi3a+3P2(e&J@3kT2q0~1@zc>n+a
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_IRAM_SDIO.bin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_IRAM_SDIO.bin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_IRAM_SDIO.bin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_IRAM_SDIO.bin
 new file mode 100644
 index 0000000000000000000000000000000000000000..18f483fbf7883cff3096a0fbd0d049357c1db5da
 GIT binary patch
@@ -5752,7 +5761,7 @@ rWv8d;Jq{07)=~@Kt*hFA#_!v>0T=jperGCszdn^UK0Jf%#NYn`FnUhs
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_NV_SDIO.bin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_NV_SDIO.bin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_NV_SDIO.bin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_NV_SDIO.bin
 new file mode 100644
 index 0000000000000000000000000000000000000000..97ece454b94706aaf314fc5f91dd2788964e5857
 GIT binary patch
@@ -5764,7 +5773,7 @@ E03415$N&HU
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_SEEKWAVE_R00001.bin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/SWT6621S_SEEKWAVE_R00001.bin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_SEEKWAVE_R00001.bin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/SWT6621S_SEEKWAVE_R00001.bin
 new file mode 100644
 index 0000000000000000000000000000000000000000..37a5477544629b4d06867a3aea33044b15d119a5
 GIT binary patch
@@ -5782,7 +5791,7 @@ e%|6DH$$a)R_#BO<lWD8n?)1Ce@KWjYNcsbbftfM@
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/sv6160.nvbin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/sv6160.nvbin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/sv6160.nvbin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/sv6160.nvbin
 new file mode 100644
 index 0000000000000000000000000000000000000000..871b84d3817c85205c463cf9a23ca03ecb8ece9e
 GIT binary patch
@@ -5794,7 +5803,7 @@ M5M*Oy6ap#(00AZz#sB~S
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/sv6160lite.nvbin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/sv6160lite.nvbin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/sv6160lite.nvbin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/sv6160lite.nvbin
 new file mode 100644
 index 0000000000000000000000000000000000000000..19e9f3f19d84eae12674d09dd74c1ee412ec850b
 GIT binary patch
@@ -5804,7 +5813,7 @@ scmeYZa|vc-V@oP&n=xw-D;paFL&9S*1~xWE1_3sf1IKh31lbrF0k3Wc@Bjb+
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/sv6316.nvbin b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/lib/firmware/seekwave/sv6316.nvbin
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/sv6316.nvbin b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/lib/firmware/seekwave/sv6316.nvbin
 new file mode 100644
 index 0000000000000000000000000000000000000000..19e9f3f19d84eae12674d09dd74c1ee412ec850b
 GIT binary patch
@@ -5814,15 +5823,15 @@ scmeYZa|vc-V@oP&n=xw-D;paFL&9S*1~xWE1_3sf1IKh31lbrF0k3Wc@Bjb+
 literal 0
 HcmV?d00001
 
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/local/sbin/x88pro13-customize.sh b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/local/sbin/x88pro13-customize.sh
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/local/sbin/x88mini-customize.sh b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/local/sbin/x88mini-customize.sh
 new file mode 100644
-index 0000000000000000000000000000000000000000..fd03643e706353151f0fde1dea5100e1ae1dc8e7
+index 0000000000000000000000000000000000000000..63179e199119fbdb93b82e0a565ed35939c5a092
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/local/sbin/x88pro13-customize.sh
-@@ -0,0 +1,152 @@
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/local/sbin/x88mini-customize.sh
+@@ -0,0 +1,161 @@
 +#!/bin/bash
-+# X88PRO13 ophub image customization - runs inside the staged rootfs (chroot) at build time.
-+#   1) root login policy from the earlier X88PRO customisation
++# X88-Mini (RK3528) ophub image customization - runs inside the staged rootfs (chroot) at build time.
++#   1) root login policy from the earlier X88-Mini customisation
 +#   2) docker + compose from Ubuntu apt sources, registry mirror docker.1ms.run
 +#   3) nezha agent baked in (offline on first boot)
 +#   4) SWT6621S (LGX6521S) WiFi/BT driver built via DKMS against the target kernel
@@ -5834,6 +5843,15 @@ index 0000000000000000000000000000000000000000..fd03643e706353151f0fde1dea5100e1
 +# ---------- 1) login policy ----------
 +echo 'root:hao123.com@@@' | chpasswd
 +passwd -u root >/dev/null 2>&1 || true
++command -v bash >/dev/null 2>&1 || { echo 'ERROR: bash is missing' >&2; exit 1; }
++usermod -s /bin/bash root
++# Use the new X88-Mini identity as the hostname too (the previous image used the X88 Pro name).
++printf 'X88-Mini\n' > /etc/hostname
++if [ -f /etc/hosts ] && grep -q '^127\.0\.1\.1' /etc/hosts; then
++	sed -i -E 's/^127\.0\.1\.1.*/127.0.1.1\tX88-Mini/' /etc/hosts
++else
++	printf '127.0.1.1\tX88-Mini\n' >> /etc/hosts
++fi
 +chage -d "$(date +%F)" -m 0 -M 99999 -I -1 -E -1 root 2>/dev/null || true
 +rm -f /root/.not_logged_in_yet
 +rm -f /etc/profile.d/armbian-check-first-login.sh /etc/profile.d/armbian-check-first-login-reboot.sh
@@ -5964,19 +5982,19 @@ index 0000000000000000000000000000000000000000..fd03643e706353151f0fde1dea5100e1
 +apt-get clean >/dev/null 2>&1 || true
 +rm -rf /var/lib/apt/lists/* /tmp/nz.zip /tmp/nezha*
 +rm -f /root/.bash_history /root/.viminfo
-+rm -f /etc/systemd/system/x88pro13-customize.service
-+rm -f /etc/systemd/system/multi-user.target.wants/x88pro13-customize.service
-+rm -f /var/lib/x88pro13-customize.done /root/x88pro13-customize.log
++rm -f /etc/systemd/system/x88mini-customize.service
++rm -f /etc/systemd/system/multi-user.target.wants/x88mini-customize.service
++rm -f /var/lib/x88mini-customize.done /root/x88mini-customize.log
 +if [ ! -d /run/systemd/system ]; then
 +	rm -f /etc/resolv.conf
 +	ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 +fi
 +exit 0
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/README.md b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/README.md
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/README.md b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/README.md
 new file mode 100644
 index 0000000000000000000000000000000000000000..1929f04c0ba3d36d7f61284e138b28b915b3393b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/README.md
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/README.md
 @@ -0,0 +1,131 @@
 +# swt6621s
 +
@@ -6109,11 +6127,11 @@ index 0000000000000000000000000000000000000000..1929f04c0ba3d36d7f61284e138b28b9
 +
 +The driver is licensed under the GPL-2.0 (see the SPDX headers in the source
 +files).
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/dkms.conf b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/dkms.conf
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/dkms.conf b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/dkms.conf
 new file mode 100644
 index 0000000000000000000000000000000000000000..b814330a5e9e2fc9c6577fac96941f758901f54c
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/dkms.conf
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/dkms.conf
 @@ -0,0 +1,19 @@
 +PACKAGE_NAME="swt6621s"
 +PACKAGE_VERSION="1.1.0"
@@ -6134,11 +6152,11 @@ index 0000000000000000000000000000000000000000..b814330a5e9e2fc9c6577fac96941f75
 +DEST_MODULE_LOCATION[2]="/updates"
 +
 +AUTOINSTALL="yes"
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..bc1031165434e11f2fe4d3e2dd5bc4c3f6936363
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/Kconfig
 @@ -0,0 +1,21 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
@@ -6161,11 +6179,11 @@ index 0000000000000000000000000000000000000000..bc1031165434e11f2fe4d3e2dd5bc4c3
 +	  Firmware is looked up in the firmware root, then in seekwave/
 +	  (armbian-firmware); module parameter firmware_dir restricts it to
 +	  one subdirectory. The modules load automatically (SDIO/OF aliases).
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/Makefile b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/Makefile
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/Makefile b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/Makefile
 new file mode 100644
 index 0000000000000000000000000000000000000000..0f0c72668b2b170d95e225644b2a4cdf9bb6b5f6
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/Makefile
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/Makefile
 @@ -0,0 +1,12 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
@@ -6179,11 +6197,11 @@ index 0000000000000000000000000000000000000000..0f0c72668b2b170d95e225644b2a4cdf
 +obj-m += seekwaveplatform_lite/
 +obj-m += swt6621s_wifi/
 +obj-m += swtbt4l/
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/cc-wrapper.sh b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/cc-wrapper.sh
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/cc-wrapper.sh b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/cc-wrapper.sh
 new file mode 100644
 index 0000000000000000000000000000000000000000..0b6e1cb53fd105b5ff3c01d98bb633578ab0aae9
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/cc-wrapper.sh
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/cc-wrapper.sh
 @@ -0,0 +1,45 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0
@@ -6230,11 +6248,11 @@ index 0000000000000000000000000000000000000000..0b6e1cb53fd105b5ff3c01d98bb63357
 +done
 +
 +exec "$real_cc" "${args[@]}"
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/platform_data/skw_platform_data.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/platform_data/skw_platform_data.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/platform_data/skw_platform_data.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/platform_data/skw_platform_data.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..e257fa9eeccad59b11dd4e63b32e89294b55ae39
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/platform_data/skw_platform_data.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/platform_data/skw_platform_data.h
 @@ -0,0 +1,232 @@
 +/*
 + * seekwave - Platform data for sv6160 platform.
@@ -6468,11 +6486,11 @@ index 0000000000000000000000000000000000000000..e257fa9eeccad59b11dd4e63b32e8929
 +};
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/skw_firmware.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/skw_firmware.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/skw_firmware.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/skw_firmware.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..4b2f737fd72313dfec0a5adc33e9cdc48961315d
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/skw_firmware.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/include/linux/skw_firmware.h
 @@ -0,0 +1,137 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#ifndef __SKW_FIRMWARE_H__
@@ -6611,11 +6629,11 @@ index 0000000000000000000000000000000000000000..4b2f737fd72313dfec0a5adc33e9cdc4
 +}
 +
 +#endif /* __SKW_FIRMWARE_H__ */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..b6ba08840f781a1463f08a1aeb7b351b2e7522a8
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Kconfig
 @@ -0,0 +1,25 @@
 +menuconfig SEEKWAVE_BSP_DRIVERS
 +        bool "SeekWave Platform Drivers For SeekWave Chip"
@@ -6642,11 +6660,11 @@ index 0000000000000000000000000000000000000000..b6ba08840f781a1463f08a1aeb7b351b
 +source "drivers/net/wireless/swt6621s/seekwaveplatform_lite/sdio/Kconfig"
 +source "drivers/net/wireless/swt6621s/seekwaveplatform_lite/skwutil/Kconfig"
 +endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Makefile b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Makefile
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Makefile b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Makefile
 new file mode 100644
 index 0000000000000000000000000000000000000000..2f0c53994028425a8546e0ff7596afc640a91932
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Makefile
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/Makefile
 @@ -0,0 +1,21 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
@@ -6669,11 +6687,11 @@ index 0000000000000000000000000000000000000000..2f0c53994028425a8546e0ff7596afc6
 +skw_sdio_lite-y += ./skwutil/skw_log_to_file.o
 +skw_sdio_lite-y += ./skwutil/skw_boot.o
 +skw_sdio_lite-y += ./skwutil/skw_btlog.o
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..8dbd02811fafa82782bb3b71dc60bbee1a0c387c
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/Kconfig
 @@ -0,0 +1,9 @@
 +config SKW_SDIOHAL
 +	tristate "Seekwave Platform  SDIO Driver Support"
@@ -6684,19 +6702,19 @@ index 0000000000000000000000000000000000000000..8dbd02811fafa82782bb3b71dc60bbee
 +	  chip sdio interface bus Support.
 +	  Please insmod this module before any other
 +	  seekwave subsystem. Thanks.
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/README.md b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/README.md
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/README.md b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/README.md
 new file mode 100644
 index 0000000000000000000000000000000000000000..3d41bf502d07e7df2373220a005d3dfc381b45e2
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/README.md
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/README.md
 @@ -0,0 +1,2 @@
 +#seekwave tech sdio readme
 +#seekwave platform driver code
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..469118d21bc10b6691182ed58a7bb779a088e2bc
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio.h
 @@ -0,0 +1,340 @@
 +/*
 + * Copyright (C) 2022 Seekwave Tech Inc.
@@ -7038,11 +7056,11 @@ index 0000000000000000000000000000000000000000..469118d21bc10b6691182ed58a7bb779
 +void kill_BT_rx_transfer(void);
 +void skw_sdio_cp_dumpmem(void);
 +#endif /* SKW_SDIO_H */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..5c257a574281b84e5ad79144cc3ae148c6690e3b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.c
 @@ -0,0 +1,125 @@
 +/*****************************************************************************
 + * Copyright(c) 2020-2030  Seekwave Corporation.
@@ -7169,11 +7187,11 @@ index 0000000000000000000000000000000000000000..5c257a574281b84e5ad79144cc3ae148
 +	skw_sdio_dbg("%s :traced\n", __func__);
 +	skw_sdio_proc_deinit();
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..643eaf99a8ff36814bb2fbf832c947957ad37fbd
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_debugfs.h
 @@ -0,0 +1,24 @@
 +/******************************************************************************
 + *
@@ -7200,11 +7218,11 @@ index 0000000000000000000000000000000000000000..643eaf99a8ff36814bb2fbf832c94795
 +				       const void *fops, void *data);
 +#endif
 \ No newline at end of file
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..0a708e4eb32662e02fabaa00049da3885f11c8e1
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.c
 @@ -0,0 +1,121 @@
 +/*
 + * Copyright (C) 2021 Seekwave Tech Inc.
@@ -7328,11 +7346,11 @@ index 0000000000000000000000000000000000000000..0a708e4eb32662e02fabaa00049da388
 +	return ret;
 +}
 \ No newline at end of file
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c6d78a1867260250b94af400408edd20b1474c0a
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_host.h
 @@ -0,0 +1,22 @@
 +/*****************************************************************
 + *Copyright (C) 2021 Seekwave Tech Inc.
@@ -7357,11 +7375,11 @@ index 0000000000000000000000000000000000000000..c6d78a1867260250b94af400408edd20
 +int skw_sdio_mmc_scan(int sd_id);
 +#endif /* __SKW_SDIO_HOST_H__ */
 \ No newline at end of file
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..4ff6cf31155f3536ef4a6e9f5dc18e8a15e14b62
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.c
 @@ -0,0 +1,596 @@
 +/**************************************************************************
 + * Copyright(c) 2020-2030  Seekwave Corporation.
@@ -7959,11 +7977,11 @@ index 0000000000000000000000000000000000000000..4ff6cf31155f3536ef4a6e9f5dc18e8a
 +	skw_sdio_proc_init_ex("wifi_service", 0666, &skw_sdio_wifi_serv_proc_fops, NULL);
 +	skw_sdio_proc_init_ex("bt_service", 0666, &skw_sdio_bt_serv_proc_fops, NULL);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c37e4449c38bbe503e802500412d797ce7810fab
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_log.h
 @@ -0,0 +1,80 @@
 +/******************************************************************************
 + *
@@ -8045,11 +8063,11 @@ index 0000000000000000000000000000000000000000..c37e4449c38bbe503e802500412d797c
 +void skw_sdio_create_debug_files(void);
 +#endif
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_main.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_main.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_main.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_main.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..06388a91547a3663dd3bde7632838b04f8031909
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_main.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_main.c
 @@ -0,0 +1,2802 @@
 +/*
 + * Copyright (C) 2021 Seekwave Tech Inc.
@@ -10853,11 +10871,11 @@ index 0000000000000000000000000000000000000000..06388a91547a3663dd3bde7632838b04
 +module_init(skw_sdio_io_init)
 +module_exit(skw_sdio_io_exit)
 +MODULE_LICENSE("GPL v2");
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_rx.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_rx.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_rx.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_rx.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..23956187cc60ab8c450f44b0d48c80a3026fe670
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_rx.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/sdio/skw_sdio_rx.c
 @@ -0,0 +1,3467 @@
 +#include <linux/kernel.h>
 +#include <linux/errno.h>
@@ -14326,11 +14344,11 @@ index 0000000000000000000000000000000000000000..23956187cc60ab8c450f44b0d48c80a3
 +	}
 +	return ret;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..bda16586608e597b4bd58cdb26591e8711bc7fe3
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/Kconfig
 @@ -0,0 +1,20 @@
 +#
 +# SEEKWAVE Platfrom Device Drivers (NEW )Configuration
@@ -14352,18 +14370,18 @@ index 0000000000000000000000000000000000000000..bda16586608e597b4bd58cdb26591e87
 +	  Enable this module for seekwave.
 +	  if you want to use this driver,please insmod skw_boot.ko.
 +	  Thanks.
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/README.md b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/README.md
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/README.md b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/README.md
 new file mode 100644
 index 0000000000000000000000000000000000000000..a0a46100b2de3a7debbbfa5270799bbd1869cc19
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/README.md
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/README.md
 @@ -0,0 +1 @@
 +#seekwave platform the skwutil demo
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/boot_config.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/boot_config.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/boot_config.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/boot_config.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..4e39d608f966d927895e36681cb8a9de4a2d4f99
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/boot_config.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/boot_config.h
 @@ -0,0 +1,113 @@
 +/******************************************************************************
 + *
@@ -14478,11 +14496,11 @@ index 0000000000000000000000000000000000000000..4e39d608f966d927895e36681cb8a9de
 +#endif
 +}
 +#endif /* __BOOT_CONFIG_H__ */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..990dd9ef49cd874fef961bb266d9eaa14ff1256c
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.c
 @@ -0,0 +1,1191 @@
 +/*****************************************************************
 + *Copyright (C) 2021 Seekwave Tech Inc.
@@ -15675,11 +15693,11 @@ index 0000000000000000000000000000000000000000..990dd9ef49cd874fef961bb266d9eaa1
 +		platform_device_unregister(&seekwave_device);
 +	platform_driver_unregister(&seekwave_driver);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..80885889e041830cf648912b94b8dd3fdfb7c30a
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_boot.h
 @@ -0,0 +1,312 @@
 +/*****************************************************************
 + *Copyright (C) 2021 Seekwave Tech Inc.
@@ -15993,11 +16011,11 @@ index 0000000000000000000000000000000000000000..80885889e041830cf648912b94b8dd3f
 +void skw_ucom_exit(void);
 +int skw_bind_boot_driver(struct device *dev);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..b6ddd85f14bd1d93f980fff2e2121cb65ae9edb1
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.c
 @@ -0,0 +1,463 @@
 +/*
 + *
@@ -16462,11 +16480,11 @@ index 0000000000000000000000000000000000000000..b6ddd85f14bd1d93f980fff2e2121cb6
 +
 +
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c3514211705169a112cd048d4b21cc7f2d17cb82
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_btlog.h
 @@ -0,0 +1,56 @@
 +/*
 + *
@@ -16524,11 +16542,11 @@ index 0000000000000000000000000000000000000000..c3514211705169a112cd048d4b21cc7f
 +
 +
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_dump_mem.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_dump_mem.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_dump_mem.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_dump_mem.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..3bf3fbcc8d96431b23eb0943440d5bac7605900e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_dump_mem.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_dump_mem.c
 @@ -0,0 +1,285 @@
 +
 +#include "sv6621s_mem_map.h"
@@ -16815,11 +16833,11 @@ index 0000000000000000000000000000000000000000..3bf3fbcc8d96431b23eb0943440d5bac
 +	}
 +	return ret;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..edd96ce7eade8964633517855194922c54b4385a
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.c
 @@ -0,0 +1,773 @@
 +/*****************************************************************
 + *Copyright (C) 2021 Seekwave Tech Inc.
@@ -17594,11 +17612,11 @@ index 0000000000000000000000000000000000000000..edd96ce7eade8964633517855194922c
 +
 +//DECLARE_USB_FUNCTION_INIT(mtp, mtp_alloc_inst, mtp_alloc);
 +MODULE_LICENSE("GPL");
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..bae2e642a4ddea8bb802d33de30af73d065f54b3
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_log_to_file.h
 @@ -0,0 +1,51 @@
 +/*****************************************************************
 + *Copyright (C) 2021 Seekwave Tech Inc.
@@ -17651,11 +17669,11 @@ index 0000000000000000000000000000000000000000..bae2e642a4ddea8bb802d33de30af73d
 +void skw_modem_log_stop_rec(void);
 +void skw_modem_log_exit(void);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_mem_map.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_mem_map.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_mem_map.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_mem_map.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..e0e083a040554c87d1a3299210e17248c5eeb300
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_mem_map.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_mem_map.h
 @@ -0,0 +1,116 @@
 +/*
 + * skw_mem_map.h
@@ -17773,11 +17791,11 @@ index 0000000000000000000000000000000000000000..e0e083a040554c87d1a3299210e17248
 +
 +
 +#endif /* !SKW_MEM_MAP_H */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_user_com.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_user_com.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_user_com.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_user_com.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..430b78c1feb6ad8ee3023852afe134de22624d46
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_user_com.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/skw_user_com.c
 @@ -0,0 +1,605 @@
 +#include <linux/kernel.h>
 +#include <linux/cdev.h>
@@ -18384,11 +18402,11 @@ index 0000000000000000000000000000000000000000..430b78c1feb6ad8ee3023852afe134de
 +	mutex_destroy(&ucom_mutex);
 +	platform_driver_unregister(&skw_ucom_driver);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/sv6621s_mem_map.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/sv6621s_mem_map.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/sv6621s_mem_map.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/sv6621s_mem_map.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..6c9003e051e91fd88c2860127c0fa00fc7369ced
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/sv6621s_mem_map.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/skwutil/sv6621s_mem_map.h
 @@ -0,0 +1,114 @@
 +/*
 + * sv6160_mem_map.h
@@ -18504,11 +18522,11 @@ index 0000000000000000000000000000000000000000..6c9003e051e91fd88c2860127c0fa00f
 +
 +
 +#endif /* !SV6160_MEM_MAP_H */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..ce99b1c17670ee1ed72228586920088791720243
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/Kconfig
 @@ -0,0 +1,10 @@
 +config SKW_USB
 +	tristate "SeekWave USB Support"
@@ -18520,19 +18538,19 @@ index 0000000000000000000000000000000000000000..ce99b1c17670ee1ed722285869200887
 +	  Please insmod this module before any other
 +	  WCN subsystems. Thanks.
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/README.md b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/README.md
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/README.md b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/README.md
 new file mode 100644
 index 0000000000000000000000000000000000000000..8d12f18c5e3d68faa9ead0c80613bb7ab29b9c2a
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/README.md
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/README.md
 @@ -0,0 +1,2 @@
 +#seekwave tech usb drivers
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c25821d128324920a0818f628f86ee120c0821dc
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb.h
 @@ -0,0 +1,55 @@
 +/*****************************************************************
 + *Copyright (C) 2021 Seekwave Tech Inc.
@@ -18589,11 +18607,11 @@ index 0000000000000000000000000000000000000000..c25821d128324920a0818f628f86ee12
 +int skw_usb_debug_log_close(void);
 +
 +#endif /* WCN_USB_H */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..b391eeea0d1cf947ddda5c494b0df860199737f0
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.c
 @@ -0,0 +1,123 @@
 +/*****************************************************************************
 + * Copyright(c) 2020-2030  Seekwave Corporation.
@@ -18719,11 +18737,11 @@ index 0000000000000000000000000000000000000000..b391eeea0d1cf947ddda5c494b0df860
 +	skw_usb_proc_deinit();
 +}
 \ No newline at end of file
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..6c139156a0fdf1ae642aa241fcbd27d84e6fc65b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_debugfs.h
 @@ -0,0 +1,24 @@
 +/******************************************************************************
 + *
@@ -18750,11 +18768,11 @@ index 0000000000000000000000000000000000000000..6c139156a0fdf1ae642aa241fcbd27d8
 +				       const void *fops, void *data);
 +#endif
 \ No newline at end of file
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_io.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_io.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_io.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_io.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..8d6aa36e3792f2b07eebb538a57cf1dbcd6c0c42
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_io.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_io.c
 @@ -0,0 +1,2923 @@
 +/************************************************************************
 + *Copyright(C) 2020-2021: Seekwave tech LTD 		China
@@ -21679,11 +21697,11 @@ index 0000000000000000000000000000000000000000..8d6aa36e3792f2b07eebb538a57cf1db
 +module_init(skw_usb_io_init)
 +module_exit(skw_usb_io_exit)
 +MODULE_LICENSE("GPL v2");
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..bfe9f5d84a0e09223ffd1922b5a951da9c929964
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.c
 @@ -0,0 +1,452 @@
 +/*****************************************************************************
 + * Copyright(c) 2020-2030  Seekwave Corporation.
@@ -22137,11 +22155,11 @@ index 0000000000000000000000000000000000000000..bfe9f5d84a0e09223ffd1922b5a951da
 +	skw_usb_proc_init_ex("USB_SPEED", 0666, &skw_USB_speed_proc_fops, NULL);
 +	skw_usb_proc_init_ex("BT_UART1", 0666, &skw_bluetooth_UART1_proc_fops, NULL);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..606e9f9be73a69b78e691ed21f91484a23d47970
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/skw_usb_log.h
 @@ -0,0 +1,86 @@
 +/******************************************************************************
 + *
@@ -22229,11 +22247,11 @@ index 0000000000000000000000000000000000000000..606e9f9be73a69b78e691ed21f91484a
 +#endif
 +void skw_usb_log_level_init(void);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..1b6798965461bfa40655ec28e9bd5dcbd11e075c
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.c
 @@ -0,0 +1,469 @@
 +/*************************************************************************************
 + *Description: usb download
@@ -22704,11 +22722,11 @@ index 0000000000000000000000000000000000000000..1b6798965461bfa40655ec28e9bd5dcb
 +		msleep(10);
 +	}
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..e50180eadf602a613be80bbfd5e7503a8d401aac
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/seekwaveplatform_lite/usb/usb_boot.h
 @@ -0,0 +1,94 @@
 +#define MAX_PACKET_SIZE		0x400		//4K
 +#define PACKET_MAGIC		0x7e7e7e7e
@@ -22804,11 +22822,11 @@ index 0000000000000000000000000000000000000000..e50180eadf602a613be80bbfd5e7503a
 +    do {                         \
 +	ret = dloader_send_command(connect, sizeof(connect), connect_ack, sizeof(connect_ack)); \
 +    }while(0)
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s-config.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s-config.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s-config.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s-config.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..9848f3ab0597324ecc1d31de9ba3d5ed56700863
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s-config.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s-config.h
 @@ -0,0 +1,42 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/*
@@ -22852,11 +22870,11 @@ index 0000000000000000000000000000000000000000..9848f3ab0597324ecc1d31de9ba3d5ed
 +#define CONFIG_SWT6621S_CHIP_ID	""
 +
 +#endif /* __SWT6621S_CONFIG_H */
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..b472a4d4c43e6eade6cca18a0c396827bc54b1d2
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Kconfig
 @@ -0,0 +1,140 @@
 +config WLAN_VENDOR_SWT6621S
 +	tristate "SWT6621S chipset support"
@@ -22998,11 +23016,11 @@ index 0000000000000000000000000000000000000000..b472a4d4c43e6eade6cca18a0c396827
 +endchoice
 +
 +endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Makefile b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Makefile
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Makefile b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Makefile
 new file mode 100644
 index 0000000000000000000000000000000000000000..c19c3445d6b507b846cd4602fa2f73f31b4f7842
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Makefile
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/Makefile
 @@ -0,0 +1,45 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
@@ -23049,11 +23067,11 @@ index 0000000000000000000000000000000000000000..c19c3445d6b507b846cd4602fa2f73f3
 +ccflags-y += -DCONFIG_SWT6621S_CALIB_APPEND_MODULE_ID
 +
 +CFLAGS_trace.o := -I$(src)
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..5136b3e6864ed1d1eb0a57176f8f4fcdcaf40852
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.c
 @@ -0,0 +1,208 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -23263,11 +23281,11 @@ index 0000000000000000000000000000000000000000..5136b3e6864ed1d1eb0a57176f8f4fcd
 +{
 +	SKW_KFREE(dpd->resource);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..afed862a35d7be24e80e5f79d3d411fa8896096e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_calib.h
 @@ -0,0 +1,93 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -23362,11 +23380,11 @@ index 0000000000000000000000000000000000000000..afed862a35d7be24e80e5f79d3d411fa
 +
 +#endif
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..2ca37694d545f0725cbec9acf9c06db93a7e60d7
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
 @@ -0,0 +1,6521 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -29889,11 +29907,11 @@ index 0000000000000000000000000000000000000000..2ca37694d545f0725cbec9acf9c06db9
 +
 +	return wiphy_register(wiphy);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..3d005b5f9864d142612264b7d7083250765f6b40
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
 @@ -0,0 +1,946 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -30841,11 +30859,11 @@ index 0000000000000000000000000000000000000000..3d005b5f9864d142612264b7d7083250
 +int skw_peer_refresh_rate(struct wiphy *wiphy, struct net_device *dev,
 +			  const u8 *mac);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_compat.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_compat.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_compat.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_compat.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..cc8ac4d2f327a7474bde18c494409fbf0d659ae8
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_compat.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_compat.h
 @@ -0,0 +1,743 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -31590,11 +31608,11 @@ index 0000000000000000000000000000000000000000..cc8ac4d2f327a7474bde18c494409fbf
 +}
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..7d155c8da933664f2042a83f276e59053ee81d90
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.c
 @@ -0,0 +1,800 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -32396,11 +32414,11 @@ index 0000000000000000000000000000000000000000..7d155c8da933664f2042a83f276e5905
 +	 skw_config_mib_free(&conf->mib.gc);
 +	 skw_config_mib_free(&conf->mib.go);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..57999969a63026bf86bbc7b4ac247aba0cc9606e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_config.h
 @@ -0,0 +1,165 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -32567,11 +32585,11 @@ index 0000000000000000000000000000000000000000..57999969a63026bf86bbc7b4ac247aba
 +void skw_config_init(struct skw_config *conf);
 +void skw_config_deinit(struct skw_config *conf);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..23c78b0ce71e4888202e5e9c4198e5de26dda0f1
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c
 @@ -0,0 +1,2693 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -35266,11 +35284,11 @@ index 0000000000000000000000000000000000000000..23c78b0ce71e4888202e5e9c4198e5de
 +MODULE_ALIAS("platform:sv6621s_wireless1");
 +MODULE_VERSION("1.1.0");
 +MODULE_AUTHOR("seekwavetech");
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..ee6186842a5ee12908f709986db8680e05724dce
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.h
 @@ -0,0 +1,902 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -36174,11 +36192,11 @@ index 0000000000000000000000000000000000000000..ee6186842a5ee12908f709986db8680e
 +struct skw_ctx_entry *skw_get_ctx_entry(struct skw_core *skw, const u8 *addr);
 +void skw_init_mib(struct wiphy *wiphy);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..5c8f4802ed11983465644f56601c05a1136562e4
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.c
 @@ -0,0 +1,881 @@
 +#include <linux/kernel.h>
 +#include <linux/ctype.h>
@@ -37061,11 +37079,11 @@ index 0000000000000000000000000000000000000000..5c8f4802ed11983465644f56601c05a1
 +void skw_core_dbg_deinit(struct wiphy *wiphy)
 +{
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..eed15862d11737483e44ee612053b91e327f528c
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core_dbg.h
 @@ -0,0 +1,236 @@
 +#ifndef __SKW_CORE_DBG_H__
 +#define __SKW_CORE_DBG_H__
@@ -37303,11 +37321,11 @@ index 0000000000000000000000000000000000000000..eed15862d11737483e44ee612053b91e
 +void skw_core_dbg_deinit(struct wiphy *wiphy);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..a299346459f75fa77d9e46d1ee740af5d8fe379e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.c
 @@ -0,0 +1,3417 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -40726,11 +40744,11 @@ index 0000000000000000000000000000000000000000..a299346459f75fa77d9e46d1ee740af5
 +};
 +
 +int skw_regdb_size = ARRAY_SIZE(skw_regdb);
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..9d5d0d8143fcb90ef7d327673dc365aae32eaf34
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_db.h
 @@ -0,0 +1,37 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -40769,11 +40787,11 @@ index 0000000000000000000000000000000000000000..9d5d0d8143fcb90ef7d327673dc365aa
 +extern const struct ieee80211_regdomain *skw_regdb[];
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..184f2840956856a92750bc4f09a8ee49a8d6ebf7
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.c
 @@ -0,0 +1,187 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -40962,11 +40980,11 @@ index 0000000000000000000000000000000000000000..184f2840956856a92750bc4f09a8ee49
 +	debugfs_remove_recursive(skw_debugfs_root);
 +	proc_remove(skw_proc_root);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..d06dd129c68f39d532f89a94280d1baa0869e610
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dentry.h
 @@ -0,0 +1,41 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -41009,11 +41027,11 @@ index 0000000000000000000000000000000000000000..d06dd129c68f39d532f89a94280d1baa
 +int skw_dentry_init(void);
 +void skw_dentry_deinit(void);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..3e8efc60dcd8b35f240bb4bb24d1008f1b35edc6
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.c
 @@ -0,0 +1,748 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -41763,11 +41781,11 @@ index 0000000000000000000000000000000000000000..3e8efc60dcd8b35f240bb4bb24d1008f
 +
 +	return 0;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..a71e4082a730cdfbbf6b987d919c8f8aafc80537
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_dfs.h
 @@ -0,0 +1,179 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -41948,11 +41966,11 @@ index 0000000000000000000000000000000000000000..a71e4082a730cdfbbf6b987d919c8f8a
 +#endif
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..9f2002bbd6c1a3137d6d92b7deeab998480bb094
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.c
 @@ -0,0 +1,1381 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -43335,11 +43353,11 @@ index 0000000000000000000000000000000000000000..9f2002bbd6c1a3137d6d92b7deeab998
 +
 +	skw->hw_pdata->edma_unmask_irq(SKW_EDMA_WIFI_TX0_CHN + lmac_id);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..45890536c7f8f1dcbc873df210ab9f67a1cdf4e2
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_edma.h
 @@ -0,0 +1,227 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -43568,11 +43586,11 @@ index 0000000000000000000000000000000000000000..45890536c7f8f1dcbc873df210ab9f67
 +
 +#endif
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..8d63650f62a7baaa4875efe223e2523eafd8c374
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.c
 @@ -0,0 +1,1463 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -45037,11 +45055,11 @@ index 0000000000000000000000000000000000000000..8d63650f62a7baaa4875efe223e2523e
 +	iface->wmm.ac[3].aifsn = 7;
 +	iface->wmm.ac[3].txop_limit = 0;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..a92a94e1c1ef510cdbbbe70750443d5b0a7acf74
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iface.h
 @@ -0,0 +1,707 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -45750,11 +45768,11 @@ index 0000000000000000000000000000000000000000..a92a94e1c1ef510cdbbbe70750443d5b
 +void skw_peer_free(struct skw_peer *peer);
 +void skw_purge_key_conf(struct skw_key_conf *conf);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..6431c06c569da16c62ffbfb00518dd9d62c42d6b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.c
 @@ -0,0 +1,4286 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -50042,11 +50060,11 @@ index 0000000000000000000000000000000000000000..6431c06c569da16c62ffbfb00518dd9d
 +	return NULL;
 +#endif
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..6a380b012a9dbd59bec364fcb086084f5097cb6a
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_iw.h
 @@ -0,0 +1,371 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -50419,11 +50437,11 @@ index 0000000000000000000000000000000000000000..6a380b012a9dbd59bec364fcb086084f
 +#endif
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..ecfb05489d87732ea6a473d95aa0e52e4493e28b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.c
 @@ -0,0 +1,381 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -50806,11 +50824,11 @@ index 0000000000000000000000000000000000000000..ecfb05489d87732ea6a473d95aa0e52e
 +void skw_log_level_deinit(void)
 +{
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..e69af0e948fdc5d49c09fbfa084e5ea476d82f4b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_log.h
 @@ -0,0 +1,131 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -50943,11 +50961,11 @@ index 0000000000000000000000000000000000000000..e69af0e948fdc5d49c09fbfa084e5ea4
 +void skw_log_level_init(void);
 +void skw_log_level_deinit(void);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..5529ea293b15bf76b81fc0c6ca3beeefbdbad6a9
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.c
 @@ -0,0 +1,396 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -51345,11 +51363,11 @@ index 0000000000000000000000000000000000000000..5529ea293b15bf76b81fc0c6ca3beeef
 +			ie, mgmt_len - len, GFP_KERNEL);
 +#endif
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..5c3f1300a141c0e0e70d5345ae4cb885f8bbc4e3
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mbssid.h
 @@ -0,0 +1,27 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -51378,11 +51396,11 @@ index 0000000000000000000000000000000000000000..5c3f1300a141c0e0e70d5345ae4cb885
 +		struct ieee80211_mgmt *mgmt, int mgmt_len);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..1eaff91effa48845a12e070bfab538db9f3069ff
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.c
 @@ -0,0 +1,1230 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -52614,11 +52632,11 @@ index 0000000000000000000000000000000000000000..1eaff91effa48845a12e070bfab538db
 +
 +	return 0;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..00439bc4e3dc40dab2c5878cc1f4d08919dddd82
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_mlme.h
 @@ -0,0 +1,95 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -52715,11 +52733,11 @@ index 0000000000000000000000000000000000000000..00439bc4e3dc40dab2c5878cc1f4d089
 +int skw_mlme_sta_rx_assoc(struct skw_iface *iface, struct cfg80211_bss *bss,
 +			  void *frame, int len, void *req_ie, int req_ie_len);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..b786a87bc7f9cb0a6d81580134d31d3de640ccaa
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c
 @@ -0,0 +1,2189 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -54910,11 +54928,11 @@ index 0000000000000000000000000000000000000000..b786a87bc7f9cb0a6d81580134d31d3d
 +
 +	return ret;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c4ae2dc3582c8d0b7831721e447709ced020da1e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.h
 @@ -0,0 +1,482 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -55398,11 +55416,11 @@ index 0000000000000000000000000000000000000000..c4ae2dc3582c8d0b7831721e447709ce
 +int skw_mgmt_tx_status(struct skw_iface *iface, u64 cookie,
 +			   const u8 *frame, int frame_len, u16 ack);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..6b8a6e667a6cd9dc0dbe8cade9260714afd48f49
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.c
 @@ -0,0 +1,599 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -56003,11 +56021,11 @@ index 0000000000000000000000000000000000000000..6b8a6e667a6cd9dc0dbe8cade9260714
 +
 +	mutex_unlock(&rd->lock);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..a2c0a4d5e7a4e35593fbea2e7e50d1abfaf1a0a1
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_recovery.h
 @@ -0,0 +1,34 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -56043,11 +56061,11 @@ index 0000000000000000000000000000000000000000..a2c0a4d5e7a4e35593fbea2e7e50d1ab
 +void skw_recovery_deinit(struct skw_core *skw);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..e028ce7b9d18614bb158683061df5b69101f4e9d
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.c
 @@ -0,0 +1,381 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -56430,11 +56448,11 @@ index 0000000000000000000000000000000000000000..e028ce7b9d18614bb158683061df5b69
 +{
 +	skw_debugfs_file(SKW_WIPHY_DENTRY(wiphy), "regdom", 0666, &skw_regd_fops, wiphy);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..a7dacc1223f95138d56f8015828d62fa81047001
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_regd.h
 @@ -0,0 +1,60 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -56496,11 +56514,11 @@ index 0000000000000000000000000000000000000000..a7dacc1223f95138d56f8015828d62fa
 +int skw_set_wiphy_regd(struct wiphy *wiphy, const char *country);
 +int skw_cmd_set_regdom(struct wiphy *wiphy, const char *alpha2);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..ee8275d15d9f4a718c4836d569b0aef7bbbab1ca
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
 @@ -0,0 +1,2121 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -58623,11 +58641,11 @@ index 0000000000000000000000000000000000000000..ee8275d15d9f4a718c4836d569b0aef7
 +
 +	return 0;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..1fb0721a6f038e99dd74d8721da381b8f094a8d4
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h
 @@ -0,0 +1,314 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -58943,11 +58961,11 @@ index 0000000000000000000000000000000000000000..1fb0721a6f038e99dd74d8721da381b8
 +			void *dat_cb, void *dat_ctx);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..f327924494a8124f9c978284328f5f0ab151ef4b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.c
 @@ -0,0 +1,1098 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -60047,11 +60065,11 @@ index 0000000000000000000000000000000000000000..f327924494a8124f9c978284328f5f0a
 +
 +	return ret;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..8e42bc53dd20ed9141c58af36089d827b721933a
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tdls.h
 @@ -0,0 +1,48 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -60101,11 +60119,11 @@ index 0000000000000000000000000000000000000000..8e42bc53dd20ed9141c58af36089d827
 +#endif
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..790d1af610d96479ba56f858d2b5c8d798153f72
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.c
 @@ -0,0 +1,241 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -60348,11 +60366,11 @@ index 0000000000000000000000000000000000000000..790d1af610d96479ba56f858d2b5c8d7
 +		SKW_KFREE(timer);
 +	}
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..2f985eb5682e6289d9fbf276dd22186ac18c8a78
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_timer.h
 @@ -0,0 +1,36 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -60390,11 +60408,11 @@ index 0000000000000000000000000000000000000000..2f985eb5682e6289d9fbf276dd22186a
 +void skw_timer_init(struct skw_core *skw);
 +void skw_timer_deinit(struct skw_core *skw);
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..e652e7a54cf1db84893f810fd3f5c6b0061a5312
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c
 @@ -0,0 +1,2061 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -62457,11 +62475,11 @@ index 0000000000000000000000000000000000000000..e652e7a54cf1db84893f810fd3f5c6b0
 +
 +	return 0;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..e5fdae893551c8cb85ea431400d3f03fe0760763
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h
 @@ -0,0 +1,150 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -62613,11 +62631,11 @@ index 0000000000000000000000000000000000000000..e5fdae893551c8cb85ea431400d3f03f
 +u16 skw_vring_available_count(struct skw_tx_vring *tx_vring);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..50f050aa08040dcb3614143481bfc1bfeb820195
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.c
 @@ -0,0 +1,244 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -62863,11 +62881,11 @@ index 0000000000000000000000000000000000000000..50f050aa08040dcb3614143481bfc1bf
 +
 +	return ret;
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..61e4999c2e202d5dc098cbbe6d3284157216494e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_util.h
 @@ -0,0 +1,363 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -63232,11 +63250,11 @@ index 0000000000000000000000000000000000000000..61e4999c2e202d5dc098cbbe6d328415
 +}
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..47a8a18be4d206b9edf155a288804d43a5f64058
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.c
 @@ -0,0 +1,509 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -63747,11 +63765,11 @@ index 0000000000000000000000000000000000000000..47a8a18be4d206b9edf155a288804d43
 +}
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..fb8af01f215073b58ef15445c375a8578b33d4b8
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_vendor.h
 @@ -0,0 +1,174 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -63927,11 +63945,11 @@ index 0000000000000000000000000000000000000000..fb8af01f215073b58ef15445c375a857
 +#endif
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..31558e6d40814d8972bb5e89b7e202cf5d4beb23
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.c
 @@ -0,0 +1,478 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -64411,11 +64429,11 @@ index 0000000000000000000000000000000000000000..31558e6d40814d8972bb5e89b7e202cf
 +	flush_work(&skw->work);
 +	skb_queue_purge(&skw->work_data.work_list);
 +}
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..7a0053e3f463a5b1573470d0c4f87c64edf3d5df
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_work.h
 @@ -0,0 +1,120 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -64537,11 +64555,11 @@ index 0000000000000000000000000000000000000000..7a0053e3f463a5b1573470d0c4f87c64
 +#endif
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..a460494ac3a6732e2590c90b2ce42b90ec0d9b3e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.c
 @@ -0,0 +1,28 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
@@ -64571,11 +64589,11 @@ index 0000000000000000000000000000000000000000..a460494ac3a6732e2590c90b2ce42b90
 +#include "trace.h"
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..21ecd8aafba58d0c4f7249bff6ed20a754535682
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/trace.h
 @@ -0,0 +1,684 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
@@ -65261,11 +65279,11 @@ index 0000000000000000000000000000000000000000..21ecd8aafba58d0c4f7249bff6ed20a7
 +#define TRACE_INCLUDE_FILE trace
 +
 +#include <trace/define_trace.h>
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/version.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/version.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/version.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/version.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c557a05cc996fd85b11e93483be7769586eab76b
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/version.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/version.h
 @@ -0,0 +1,8 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#ifndef __SKW_VERSION_H__
@@ -65275,11 +65293,11 @@ index 0000000000000000000000000000000000000000..c557a05cc996fd85b11e93483be77695
 +#define SKW_VERSION    "2.0.250824.7fbb3de-armbian-drivers"
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Kconfig b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Kconfig
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Kconfig b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Kconfig
 new file mode 100644
 index 0000000000000000000000000000000000000000..91e49878aaf5bfd8a2750db7390dce2840654810
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Kconfig
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Kconfig
 @@ -0,0 +1,10 @@
 +config SKW_BT
 +        tristate "Seekwave BT driver"
@@ -65291,11 +65309,11 @@ index 0000000000000000000000000000000000000000..91e49878aaf5bfd8a2750db7390dce28
 +          Say Y here to compile support for Seekwave BT driver
 +          into the kernel or say M to compile it as module.
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Makefile b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Makefile
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Makefile b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Makefile
 new file mode 100644
 index 0000000000000000000000000000000000000000..45ee34bc8ff640f91ef59ba22ccc0f05b5ad00a9
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Makefile
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/Makefile
 @@ -0,0 +1,17 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
@@ -65314,11 +65332,11 @@ index 0000000000000000000000000000000000000000..45ee34bc8ff640f91ef59ba22ccc0f05
 +skwbt-y += skw_log.o
 +skwbt-y += skw_common.o
 +skwbt-y += skw_btlog.o
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/readme.txt b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/readme.txt
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/readme.txt b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/readme.txt
 new file mode 100644
 index 0000000000000000000000000000000000000000..40c6bc3c60a8066f0f2d07a3b3cd747b29cf4a82
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/readme.txt
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/readme.txt
 @@ -0,0 +1,12 @@
 +1.配置驱动时需要将如下定义置y
 +CONFIG_BT=y
@@ -65333,11 +65351,11 @@ index 0000000000000000000000000000000000000000..40c6bc3c60a8066f0f2d07a3b3cd747b
 +
 +5.蓝牙配置文件*.nvbin目前放在/lib/firmware目录下，可根据实际情况更改
 \ No newline at end of file
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btdriver.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btdriver.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btdriver.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btdriver.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..4dadd311a7a266087b62d5ec52fb5faf69d11e50
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btdriver.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btdriver.c
 @@ -0,0 +1,1245 @@
 +/*
 + *
@@ -66584,11 +66602,11 @@ index 0000000000000000000000000000000000000000..4dadd311a7a266087b62d5ec52fb5faf
 +MODULE_LICENSE("GPL");
 +/* skw_sdio_lite creates the "btseekwave" device once the CP is up */
 +MODULE_ALIAS("platform:btseekwave");
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..b2a7718446aab921b5a02c6e78fe4291f9c79001
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.c
 @@ -0,0 +1,464 @@
 +/*
 + *
@@ -67054,11 +67072,11 @@ index 0000000000000000000000000000000000000000..b2a7718446aab921b5a02c6e78fe4291
 +
 +
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..c3514211705169a112cd048d4b21cc7f2d17cb82
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btlog.h
 @@ -0,0 +1,56 @@
 +/*
 + *
@@ -67116,11 +67134,11 @@ index 0000000000000000000000000000000000000000..c3514211705169a112cd048d4b21cc7f
 +
 +
 +
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..9e852c24a3f667f17c4a04e000e9072eaf924a8e
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.c
 @@ -0,0 +1,195 @@
 +/*
 + *
@@ -67317,11 +67335,11 @@ index 0000000000000000000000000000000000000000..9e852c24a3f667f17c4a04e000e9072e
 +EXPORT_SYMBOL_GPL(skw_btsnoop_timestamp);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..03f104d29461b01e5f4f095c11f7b6e05ec6d6b0
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_btsnoop.h
 @@ -0,0 +1,53 @@
 +/*
 + *
@@ -67376,11 +67394,11 @@ index 0000000000000000000000000000000000000000..03f104d29461b01e5f4f095c11f7b6e0
 +
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..54b702968bf26b0b5471e9f05b9f38d8c81c5cbe
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.c
 @@ -0,0 +1,399 @@
 +/*
 + *
@@ -67781,11 +67799,11 @@ index 0000000000000000000000000000000000000000..54b702968bf26b0b5471e9f05b9f38d8
 +}
 +
 +EXPORT_SYMBOL_GPL(skw_parse_wakeup_adv_conf);
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..0333df85c00c1411f103a1d40439c7bec4739795
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_common.h
 @@ -0,0 +1,183 @@
 +/*
 + *
@@ -67970,11 +67988,11 @@ index 0000000000000000000000000000000000000000..0333df85c00c1411f103a1d40439c7be
 +
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.c b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.c
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..2fe323384920f079bbdcfc69ee3d164d0845baa1
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.c
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.c
 @@ -0,0 +1,122 @@
 +/******************************************************************************
 + *
@@ -68098,11 +68116,11 @@ index 0000000000000000000000000000000000000000..2fe323384920f079bbdcfc69ee3d164d
 +EXPORT_SYMBOL_GPL(skwlog_close);
 +
 +#endif
-diff --git a/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.h b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.h
+diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..a99720d0901dba8bc9c40aeed26d11a83095f7e0
 --- /dev/null
-+++ b/build-armbian/armbian-files/different-files/x88pro13/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.h
++++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swtbt4l/skw_log.h
 @@ -0,0 +1,18 @@
 +/******************************************************************************
 + *

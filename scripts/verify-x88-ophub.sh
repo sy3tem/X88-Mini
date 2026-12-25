@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Inspect the X88PRO13 ophub image produced by the GitHub Actions rebuild.
+# Inspect the X88-Mini ophub image produced by the GitHub Actions rebuild.
 # Reads the .img.gz from the given directory and prints a verification report.
 set -euo pipefail
 
 ART_DIR="${1:?usage: verify-x88-ophub.sh ARTIFACT_DIR}"
-IMG="$(find "$ART_DIR" -maxdepth 1 -type f -name '*x88pro13*.img.gz' | head -n 1)"
+IMG="$(find "$ART_DIR" -maxdepth 1 -type f -name '*x88mini*.img.gz' | head -n 1)"
 [ -n "$IMG" ] || { echo "artifact .img.gz missing" >&2; exit 1; }
 
 echo "== artifact =="
@@ -60,16 +60,29 @@ else
 fi
 
 echo "== kernel / modules =="
-KVER="$(ls -d "$ROOT"/usr/lib/modules/7.* | head -n 1 | xargs -r basename)"
+KVER="$(ls -d "$ROOT"/usr/lib/modules/* 2>/dev/null | head -n 1 | xargs -r basename)"
 echo "kernel module tree: $KVER"
 case "$KVER" in
-  7.*) ok "7.x kernel" ;;
-  *) bad "expected a 7.x kernel, got '$KVER'" ;;
+  6.12.*) ok "6.12 kernel ($KVER)" ;;
+  *) bad "expected a 6.12.x kernel, got '$KVER'" ;;
 esac
 for mod in skw_sdio_lite swt6621s_wifi skwbt; do
   hit="$(sudo find "$ROOT/usr/lib/modules/$KVER" -type f -name "${mod}.ko*" | head -n 1 || true)"
   if [ -n "$hit" ]; then ok "module $mod: ${hit#$ROOT}"; else bad "missing module $mod"; fi
 done
+if sudo test -s "$ROOT/etc/modules-load.d/swt6621s.conf"; then
+  echo "--- modules-load.d/swt6621s.conf"
+  sudo cat "$ROOT/etc/modules-load.d/swt6621s.conf"
+  for mod in skw_sdio_lite swt6621s_wifi skwbt; do
+    if sudo grep -qx "$mod" "$ROOT/etc/modules-load.d/swt6621s.conf"; then
+      ok "$mod in modules-load"
+    else
+      bad "$mod missing from modules-load"
+    fi
+  done
+else
+  bad "modules-load config missing"
+fi
 
 echo "== SWT6621S firmware =="
 FW="$ROOT/usr/lib/firmware/seekwave"
@@ -84,23 +97,28 @@ for f in "$ROOT"/etc/modules-load.d/*swt* "$ROOT"/etc/modules-load.d/*ea6621s* "
   echo "--- ${f#$ROOT}"
   sudo cat "$f"
 done
-if sudo grep -Rqs 'swt6621s' "$ROOT/usr/lib/modules/$KVER/modules.alias" 2>/dev/null; then
+if sudo grep -RqsiE 'swt6621s|1ffe.*6621' "$ROOT/usr/lib/modules/$KVER/modules.alias" 2>/dev/null; then
   ok "swt6621s module aliases present (udev autoload)"
 else
-  echo "INFO: no swt6621s module alias found in modules.alias (in-tree driver may use platform alias)"
+  echo "INFO: no swt6621s module alias found in modules.alias"
 fi
 sudo find "$ROOT/usr/lib/firmware/seekwave" -maxdepth 1 -type f -name 'SWT6621S_IRAM_SDIO*' -printf '%f\n' 2>/dev/null || true
 
 echo "== dtb / boot config =="
 echo "--- armbianEnv.txt"
 sudo cat "$BOOT/armbianEnv.txt" || true
-DTB="$BOOT/dtb/rockchip/rk3528-x88pro13.dtb"
+if sudo grep -Eq '^fdtfile=rockchip/rk3528-x88mini\.dtb$' "$BOOT/armbianEnv.txt" 2>/dev/null; then
+  ok "armbianEnv fdtfile is rk3528-x88mini.dtb"
+else
+  bad "armbianEnv fdtfile is not rk3528-x88mini.dtb"
+fi
+DTB="$BOOT/dtb/rockchip/rk3528-x88mini.dtb"
 if sudo test -s "$DTB"; then
-  ok "dtb exists: rk3528-x88pro13.dtb"
+  ok "dtb exists: rk3528-x88mini.dtb"
   model="$(fdtget -t s "$DTB" / model 2>&1 || true)"
   echo "model: $model"
   case "$model" in
-    *"X88PRO DDR4 V10"*) ok "X88 Mini stock DTB model" ;;
+    *"X88-Mini"*) ok "machine model is X88-Mini" ;;
     *) bad "unexpected DTB model: $model" ;;
   esac
   compat="$(fdtget -t s "$DTB" / compatible 2>&1 || true)"
@@ -128,20 +146,41 @@ if sudo test -s "$DTB"; then
   echo "sdio0 max-frequency: $maxfreq"
   if [ "$maxfreq" = "2faf080" ]; then ok "sdio0 at 50 MHz"; else echo "INFO: sdio0 max-frequency=$maxfreq"; fi
 else
-  bad "rk3528-x88pro13.dtb missing"
+  bad "rk3528-x88mini.dtb missing"
 fi
 sudo find "$BOOT/dtb/rockchip/overlay" -maxdepth 1 -name '*wifi-sv6160lite*' -o -name '*wifi-aic8800*' 2>/dev/null | sed "s#^$BOOT#/boot#" || true
 
 echo "== ophub metadata =="
 sudo cat "$ROOT/etc/ophub-release" 2>/dev/null || true
 sudo grep -E '^(BOARD|VERSION|LINUXFAMILY|BRANCH|KERNEL_VERSION)=' "$ROOT/etc/armbian-release" 2>/dev/null || true
-if sudo grep -Eq '^(BOARD|BOARD_NAME)="?x88pro13"?$' "$ROOT/etc/armbian-release" 2>/dev/null; then
-  ok "ophub board x88pro13"
+if sudo grep -Eq '^(BOARD|BOARD_NAME)="?x88mini"?$' "$ROOT/etc/armbian-release" 2>/dev/null; then
+  ok "ophub board x88mini"
 else
-  bad "ophub board metadata x88pro13 missing"
+  bad "ophub board metadata x88mini missing"
+fi
+if sudo grep -Eq "^MODEL_NAME='X88-Mini'$" "$ROOT/etc/ophub-release" 2>/dev/null; then
+  ok "ophub model name X88-Mini"
+else
+  bad "ophub model name X88-Mini missing"
+fi
+if sudo grep -Eisq 'x88pro13|X88 Pro 13' "$ROOT/etc/armbian-release" "$ROOT/etc/ophub-release" "$BOOT/armbianEnv.txt"; then
+  bad "old x88pro13 identity still present in metadata"
+else
+  ok "no old x88pro13 identity in metadata"
 fi
 
 echo "== login policy =="
+ROOT_SHELL="$(sudo awk -F: '$1=="root"{print $7}' "$ROOT/etc/passwd")"
+if [ "$ROOT_SHELL" = "/bin/bash" ]; then
+  ok "root login shell is /bin/bash"
+else
+  bad "root login shell is '$ROOT_SHELL', expected /bin/bash"
+fi
+if [ "$(sudo cat "$ROOT/etc/hostname" 2>/dev/null)" = "X88-Mini" ]; then
+  ok "hostname is X88-Mini"
+else
+  bad "hostname is not X88-Mini"
+fi
 ROOT_HASH="$(sudo awk -F: '$1=="root"{print $2}' "$ROOT/etc/shadow")"
 if python3 - "$ROOT_HASH" <<'PY'
 import sys, crypt
@@ -214,7 +253,7 @@ else
 fi
 
 echo "== build traces =="
-for f in root/.bash_history root/.viminfo usr/local/sbin/x88pro13-customize.sh root/x88pro13-customize.log; do
+for f in root/.bash_history root/.viminfo usr/local/sbin/x88mini-customize.sh root/x88mini-customize.log; do
   if sudo test -e "$ROOT/$f"; then bad "trace present: /$f"; else ok "trace absent: /$f"; fi
 done
 
