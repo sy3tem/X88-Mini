@@ -53,21 +53,24 @@ jobs:
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         uses: ophub/upload-to-releases@main
         with:
-          tag: x88mini-ophub-resolute-7.3.11-dtb2
+          tag: x88mini-ophub-resolute-7.3.11-dtb3
           artifacts: ${{ env.PACKAGED_OUTPUTPATH }}/*
           allow_updates: true
           remove_artifacts: false
           replaces_artifacts: true
-          make_latest: true
+          make_latest: false
+          prerelease: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            ### X88-Mini ophub image — DTB fix (Ubuntu 26.04 resolute, Linux 7.3.11 edge)
+            ### X88-Mini experimental 7.3.11 image — mainline `rk3528-x88pro` DTB (Ubuntu 26.04 resolute)
 
+            - **EXPERIMENTAL / prerelease — boot-test candidate, do not prefer over r2.** It tests the 7.3.11-edge kernel with the mainline DTB from the kernel's own dtb package instead of an old vendor DTB.
             - Built by applying the `X88-Mini` patch set to upstream `ophub/amlogic-s9xxx-armbian`.
-            - **Uses the X88 Mini stock DTB** (`my_tvbox.dtb`, model `X88PRO DDR4 V10`) instead of the X88 Pro 13 DTB, with SDIO reset-gpio / 50 MHz / SeekWave node added.
+            - DTB source: the 7.3.11-edge-rockchip64 dtb package's `rk3528-x88pro.dtb`, with root `model` changed to `X88-Mini` and `seekwcn-sv6160lite.status` set to `okay`. It keeps the mainline `power-domains` wiring for USB/EHCI/OHCI/xHCI and SDIO and `dr_mode = "host"` for `usb@fe500000`.
+            - Why: both earlier 7.3 attempts used vendor DTB layouts (ophub 6.12.69 x88pro13 DTB or the JBFW stock X88 Mini DTB). Those have only 1 power-domain reference versus 40 in the mainline x88pro DTB; mainline 7.3 on RK3528 is known to kernel-panic at boot without the correct power-domain wiring (armbian/build commit 95695a103, "otherwise kernel panic on boot (vs USB-enabled rk3528's)").
             - Ubuntu 26.04 LTS resolute, Linux 7.3.11-edge-rockchip64 (ophub kernel_rk35xx layout from `sy3tem/x88pro` kernel_rk35xx release).
-            - Includes in-tree SWT6621S (LGX6521S) SDIO WiFi/BT driver modules and firmware in `/lib/firmware/seekwave`.
-            - Includes the earlier X88PRO13 customizations: root login policy, Docker (docker.1ms.run mirror), Nezha Agent.
+            - Rootfs is frozen from the older 7.3.11-dtb2 branch: in-tree SWT6621S modules, no 6.12 r2 WiFi scan fixes, and no `/etc/modules-load.d/swt6621s.conf`. This is a boot probe, not a full WiFi / 6.12-feature equivalent.
+            - Includes the earlier customizations: root login policy, Docker (docker.1ms.run mirror).
             - Default username: `root`; root password follows the earlier X88PRO13 customization.
             - Install command: `armbian-install`; update command: `armbian-update`.
             - Hardware boot/WiFi testing is still required.

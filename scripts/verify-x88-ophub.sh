@@ -100,13 +100,13 @@ if sudo test -s "$DTB"; then
   model="$(fdtget -t s "$DTB" / model 2>&1 || true)"
   echo "model: $model"
   case "$model" in
-    *"X88PRO DDR4 V10"*) ok "X88 Mini stock DTB model" ;;
+    *"X88-Mini"*) ok "7.3 mainline DTB model X88-Mini" ;;
     *) bad "unexpected DTB model: $model" ;;
   esac
   compat="$(fdtget -t s "$DTB" / compatible 2>&1 || true)"
   echo "compatible: $compat"
   case "$compat" in
-    *rockchip,rk3528-hugsun-x88pro-ddr4-v10*) ok "X88 Mini stock DTB compatible" ;;
+    *hugsun,x88*rockchip,rk3528*) ok "7.3 mainline x88pro DTB compatible" ;;
     *) bad "unexpected DTB compatible: $compat" ;;
   esac
   rgres="$(fdtget -t x "$DTB" /sdio-pwrseq reset-gpios 2>&1 || true)"
@@ -124,9 +124,12 @@ if sudo test -s "$DTB"; then
   node_status="$(fdtget -t s "$DTB" /seekwcn-sv6160lite status 2>&1 || true)"
   echo "seekwcn-sv6160lite status: $node_status"
   if [ "$node_status" = "okay" ]; then ok "SeekWave node enabled"; else bad "SeekWave node not enabled"; fi
-  maxfreq="$(fdtget -t x "$DTB" /mmc@ffc10000 max-frequency 2>&1 || true)"
+  maxfreq="$(fdtget -t x "$DTB" /soc/mmc@ffc10000 max-frequency 2>&1 || true)"
   echo "sdio0 max-frequency: $maxfreq"
   if [ "$maxfreq" = "2faf080" ]; then ok "sdio0 at 50 MHz"; else echo "INFO: sdio0 max-frequency=$maxfreq"; fi
+  dr_mode="$(fdtget -t s "$DTB" /soc/usb@fe500000 dr_mode 2>&1 || true)"
+  echo "usb@fe500000 dr_mode: $dr_mode"
+  if [ "$dr_mode" = "host" ]; then ok "DWC3 USB3 is host mode"; else bad "DWC3 USB3 dr_mode is '$dr_mode', expected host"; fi
 else
   bad "rk3528-x88pro13.dtb missing"
 fi
