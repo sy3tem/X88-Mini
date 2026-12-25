@@ -168,6 +168,17 @@ if sudo grep -Eisq 'x88pro13|X88 Pro 13' "$ROOT/etc/armbian-release" "$ROOT/etc/
 else
   ok "no old x88pro13 identity in metadata"
 fi
+UBOOTIMG="$ROOT/usr/lib/u-boot/bootloader.bin"
+if sudo test -s "$UBOOTIMG"; then
+  echo "bootloader size: $(sudo stat -c %s "$UBOOTIMG"), sha256: $(sudo sha256sum "$UBOOTIMG" | cut -d' ' -f1)"
+  if [ "$(sudo stat -c %s "$UBOOTIMG")" = "16777216" ]; then
+    ok "bootloader.bin present (16 MiB)"
+  else
+    bad "unexpected bootloader.bin size"
+  fi
+else
+  bad "bootloader.bin missing from /usr/lib/u-boot"
+fi
 
 echo "== login policy =="
 ROOT_SHELL="$(sudo awk -F: '$1=="root"{print $7}' "$ROOT/etc/passwd")"
