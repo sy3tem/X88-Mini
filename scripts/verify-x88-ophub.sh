@@ -73,26 +73,48 @@ done
 if sudo test -s "$ROOT/etc/modules-load.d/swt6621s.conf"; then
   echo "--- modules-load.d/swt6621s.conf"
   sudo cat "$ROOT/etc/modules-load.d/swt6621s.conf"
-  for mod in skw_sdio_lite swt6621s_wifi skwbt; do
+  for mod in skw_sdio_lite swt6621s_wifi; do
     if sudo grep -qx "$mod" "$ROOT/etc/modules-load.d/swt6621s.conf"; then
       ok "$mod in modules-load"
     else
       bad "$mod missing from modules-load"
     fi
   done
+  if sudo grep -qx 'skwbt' "$ROOT/etc/modules-load.d/swt6621s.conf"; then
+    bad "skwbt must not be auto-loaded from modules-load"
+  else
+    ok "skwbt not in modules-load"
+  fi
 else
   bad "modules-load config missing"
+fi
+if sudo grep -Eq '^[[:space:]]*blacklist[[:space:]]+skwbt[[:space:]]*$' "$ROOT/etc/modprobe.d/skwbt-blacklist.conf" 2>/dev/null; then
+  ok "skwbt blacklisted (Bluetooth disabled in r2)"
+else
+  bad "skwbt blacklist missing"
 fi
 
 echo "== SWT6621S firmware =="
 FW="$ROOT/usr/lib/firmware/seekwave"
 sudo ls -l "$FW" 2>/dev/null || true
-for fw in SWT6621S_IRAM_SDIO.bin SWT6621S_DRAM_SDIO.bin SWT6621S_NV_SDIO.bin SWT6621S_SEEKWAVE_R00001.bin sv6160lite.nvbin; do
+for fw in SWT6621S_IRAM_SDIO.bin SWT6621S_DRAM_SDIO.bin SWT6621S_NV_SDIO.bin SWT6621S_SEEKWAVE_R00001.bin sv6160lite.nvbin SWT6621_IRAM_SDIO.bin SWT6621_DRAM_SDIO.bin EA6521QF_SEEKWAVE_R00005.bin EA6621QT_SEEKWAVE_R00005.bin; do
   if sudo test -s "$FW/$fw"; then ok "firmware file $fw"; else bad "missing firmware file $fw"; fi
 done
+sha256_is() {
+  local file="$1" want="$2" label="$3" got
+  got="$(sudo sha256sum "$file" 2>/dev/null | cut -d' ' -f1)"
+  if [ "$got" = "$want" ]; then
+    ok "$label sha256 matches"
+  else
+    bad "$label sha256: got '${got:-missing}', want '$want'"
+  fi
+}
+sha256_is "$FW/SWT6621_DRAM_SDIO.bin" 8b1fab4f36529de1338c64499c633881844920c9f57a8ef0d1987cc5c609352c "SV6160 non-lite DRAM"
+sha256_is "$FW/SWT6621_IRAM_SDIO.bin" 74a8bf8881a38d9c41249e3ad4721a1524a89a6addf4f71e905edaa0042e5d4b "SV6160 non-lite IRAM"
+sha256_is "$FW/EA6521QF_SEEKWAVE_R00005.bin" 3dd9aeda258dd278e0a0955adaa51c2893e58b5f8810e67dbce9ec6b13fb5fdf "EA6521QF calibration"
 
 echo "== wifi module config =="
-for f in "$ROOT"/etc/modules-load.d/*swt* "$ROOT"/etc/modules-load.d/*ea6621s* "$ROOT"/etc/modprobe.d/*swt*; do
+for f in "$ROOT"/etc/modules-load.d/*swt* "$ROOT"/etc/modules-load.d/*ea6621s* "$ROOT"/etc/modprobe.d/*swt* "$ROOT"/etc/modprobe.d/skwbt-blacklist.conf; do
   sudo test -f "$f" || continue
   echo "--- ${f#$ROOT}"
   sudo cat "$f"
@@ -103,6 +125,45 @@ else
   echo "INFO: no swt6621s module alias found in modules.alias"
 fi
 sudo find "$ROOT/usr/lib/firmware/seekwave" -maxdepth 1 -type f -name 'SWT6621S_IRAM_SDIO*' -printf '%f\n' 2>/dev/null || true
+if sudo grep -q '^alias sdio:c\*v0000d0000\* skw_sdio_lite$' "$ROOT/usr/lib/modules/$KVER/modules.alias" 2>/dev/null; then
+  ok "skw_sdio_lite has the 0000:0000 SDIO alias"
+else
+  bad "skw_sdio_lite 0000:0000 SDIO alias missing"
+fi
+
+echo "== SV6160 source patches =="
+SRC="$ROOT/usr/src/swt6621s-1.1.0/src"
+if sudo test -d "$SRC"; then
+  if sudo grep -Fq '.vendor = 0x0000, .device = 0x0000' "$SRC/seekwaveplatform_lite/sdio/skw_sdio_main.c"; then
+    ok "SDIO id_table has 0000:0000 match"
+  else
+    bad "SDIO id_table 0000:0000 match missing"
+  fi
+  if sudo grep -Fq 'SV6621S_WIRELESS' "$SRC/seekwaveplatform_lite/sdio/skw_sdio_rx.c" && ! sudo grep -Fq 'SV6160_WIRELESS' "$SRC/seekwaveplatform_lite/sdio/skw_sdio_rx.c"; then
+    ok "SV6160 uses sv6621s_wireless platform name"
+  else
+    bad "SV6160 wifi platform name is not sv6621s_wireless"
+  fi
+  for sf in seekwaveplatform_lite/skwutil/skw_boot.c seekwaveplatform_lite/skwutil/skw_boot.h seekwaveplatform_lite/sdio/skw_sdio_rx.c include/linux/platform_data/skw_platform_data.h swt6621s_wifi/skw_core.c; do
+    if sudo grep -q 'KERNEL_VERSION(6, 12, 0)' "$SRC/$sf"; then
+      ok "6.12 service_ready guard in ${sf##*/}"
+    else
+      bad "6.12 service_ready guard missing in $sf"
+    fi
+  done
+  if sudo grep -Fq 'i == SKW_CMD_SET_SPD_ACTION && skw_fw_ver->cmd[i] == V2' "$SRC/swt6621s_wifi/skw_core.c"; then
+    ok "cmd 58 V2 compatibility present"
+  else
+    bad "cmd 58 V2 compatibility missing"
+  fi
+  if sudo grep -Fq 'u16 *chan;' "$SRC/swt6621s_wifi/skw_cfg80211.c" && sudo grep -Fq '*chan |= BIT(15)' "$SRC/swt6621s_wifi/skw_cfg80211.c"; then
+    ok "SV6160 u16 scan channel encoding present"
+  else
+    bad "SV6160 u16 scan channel encoding missing"
+  fi
+else
+  bad "SWT6621S source directory missing"
+fi
 
 echo "== dtb / boot config =="
 echo "--- armbianEnv.txt"
@@ -142,6 +203,9 @@ if sudo test -s "$DTB"; then
   node_status="$(fdtget -t s "$DTB" /seekwcn-sv6160lite status 2>&1 || true)"
   echo "seekwcn-sv6160lite status: $node_status"
   if [ "$node_status" = "okay" ]; then ok "SeekWave node enabled"; else bad "SeekWave node not enabled"; fi
+  drmode="$(fdtget -t s "$DTB" /usbdrd/dwc3@fe500000 dr_mode 2>&1 || true)"
+  echo "dwc3@fe500000 dr_mode: $drmode"
+  if [ "$drmode" = "host" ]; then ok "DWC3 USB3 is host mode"; else bad "DWC3 USB3 dr_mode is '$drmode', expected host"; fi
   maxfreq="$(fdtget -t x "$DTB" /mmc@ffc10000 max-frequency 2>&1 || true)"
   echo "sdio0 max-frequency: $maxfreq"
   if [ "$maxfreq" = "2faf080" ]; then ok "sdio0 at 50 MHz"; else echo "INFO: sdio0 max-frequency=$maxfreq"; fi

@@ -6,7 +6,7 @@ on:
       tag:
         description: "Release tag holding the X88-Mini ophub image"
         required: false
-        default: "x88mini-ophub-resolute-6.12.81"
+        default: "x88mini-ophub-resolute-6.12.81-r2"
 
 permissions:
   actions: read

@@ -11,7 +11,7 @@ index 2bdf6d281cc6950c14120a8bf8a050633669c11a..013a333b20aa4ac413451d6d2e1d937c
  
  # Rockchip RK3576 Family
 diff --git a/rebuild b/rebuild
-index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..8363960786171343007b34d83d7c5b6f4116922e 100755
+index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..805c7278b530a5f6422148866a63f83e5f49608c 100755
 --- a/rebuild
 +++ b/rebuild
 @@ -819,6 +819,12 @@ make_image() {
@@ -52,9 +52,9 @@ index 98210f5aa4bf3cd23b02c2fc89e6998b2ef8b92c..8363960786171343007b34d83d7c5b6f
      [[ "${PLATFORM}" == "amlogic" ]] && release_lines+=("UBOOT_OVERLOAD='${UBOOT_OVERLOAD}'")
      printf '%s\n' "${release_lines[@]}" >>${ophub_release_file}
  
-+    # Board-level rootfs customization: login policy, docker, nezha, SWT6621S DKMS.
++    # Board-level rootfs customization: login policy, docker, SWT6621S DKMS.
 +    if [[ -f "usr/local/sbin/x88mini-customize.sh" ]]; then
-+        process_msg "Customizing [ ${board} ] rootfs (login policy, docker, nezha, SWT6621S DKMS)."
++        process_msg "Customizing [ ${board} ] rootfs (login policy, docker, SWT6621S DKMS)."
 +        cp -f "usr/local/sbin/x88mini-customize.sh" "${tag_rootfs}/tmp/.x88-customize.sh"
 +        chmod +x "${tag_rootfs}/tmp/.x88-customize.sh"
 +        mount --bind /dev "${tag_rootfs}/dev" 2>/dev/null || true
