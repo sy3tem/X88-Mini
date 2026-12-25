@@ -54,7 +54,7 @@ jobs:
         if: ${{ env.PACKAGED_STATUS == 'success' && !cancelled() }}
         uses: ophub/upload-to-releases@main
         with:
-          tag: x88mini-ophub-resolute-6.12.81-r2
+          tag: x88mini-ophub-resolute-6.12.81-r3
           artifacts: ${{ env.PACKAGED_OUTPUTPATH }}/*
           allow_updates: true
           remove_artifacts: false
@@ -62,18 +62,19 @@ jobs:
           make_latest: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            ### X88-Mini ophub image — Linux 6.12.81 r2 (WiFi + USB3 fixes, Ubuntu 26.04 resolute)
+            ### X88-Mini ophub image — Linux 6.12.81 r3 (WiFi 5GHz scan fix + USB3, Ubuntu 26.04 resolute)
 
             - **X88-Mini board profile**: `MODEL_ID=r710`, `MODEL_NAME=X88-Mini`, `BOARD=x88mini`, `FDTFILE=rk3528-x88mini.dtb`; the image filename uses `x88mini`.
             - Built by applying the `X88-Mini` patch set to upstream `ophub/amlogic-s9xxx-armbian`.
             - **Uses the X88 Mini stock DTB** (root `model = X88-Mini`, stock compatible `rockchip,rk3528-hugsun-x88pro-ddr4-v10`) with SDIO reset-gpio / 50 MHz / SeekWave node added, and **USB3 DWC3 fixed to host mode** (`dr_mode = "host"`). The old `otg` value left the second USB controller in device mode with no xHCI.
             - Kernel: **Linux 6.12.81-rk35xx-ophub** from `ophub/kernel` (`kernel_rk35xx`), using model kernel tag `rk35xx/6.12.y`.
             - **LGX6521S / SV6160 WiFi fixed**: SDIO MANFID `0000:0000` id match, `sv6621s_wireless` platform device name for SV6160, 6.12 `service_ready` probe deferral, `SKW_CMD_SET_SPD_ACTION` V2 compatibility, non-lite SV6160 firmware + `EA6521QF_SEEKWAVE_R00005.bin` calibration, and the SV6160 `u16` scan-channel encoding (fixes multi-channel `BSPASSERT:mms_interface.c-969`).
-            - `wlan0` appears automatically after boot and scans with `iw` (2-channel and full-band) and `nmcli device wifi list` without any new CP `BSPASSERT` events (hardware-tested 2026-12-25).
-            - **Bluetooth is disabled in r2**: `skwbt` auto-load is blacklisted (`/etc/modprobe.d/skwbt-blacklist.conf`) because it triggers a CP assert on SV6160 with this firmware. `skwbt.ko` is still built but not loaded; `/etc/modules-load.d/swt6621s.conf` only loads `skw_sdio_lite` and `swt6621s_wifi`.
+            - **SV6160 5GHz scan reports fixed (r3)**: scan/mgmt RX now maps frequency from channel via `skw_to_freq()` (channel > 14 means 5GHz) instead of the invalid firmware `hdr->band`. Before, 5GHz results were dropped with `skw_event_scan_report: invalid, freq: 0, channel: 40` (channel 40 scan returned 0 BSS, full-band 3 BSS). After: 5200MHz scan returned 6 BSS, full-band 11 BSS, nmcli listed the 5GHz WPA2 APs, invalid count 0 and 0 BSPASSERT (hardware-tested on the r2 install).
+            - `wlan0` appears automatically after boot and scans with `iw` (2-channel, 5GHz and full-band) and `nmcli device wifi list` without any new CP `BSPASSERT` events (hardware-tested 2026-12-25).
+            - **Bluetooth is disabled in r2/r3**: `skwbt` auto-load is blacklisted (`/etc/modprobe.d/skwbt-blacklist.conf`) because it triggers a CP assert on SV6160 with this firmware. `skwbt.ko` is still built but not loaded; `/etc/modules-load.d/swt6621s.conf` only loads `skw_sdio_lite` and `swt6621s_wifi`.
             - Root login shell is `/bin/bash`; hostname is `X88-Mini`; root password follows the earlier X88 custom settings.
             - Includes the earlier customization: Docker (`docker.1ms.run` mirror).
             - Default username: `root`.
             - Install command: `armbian-install`; update command: `armbian-update`.
             - Hardware-tested after reboot: `wlan0` auto-probes, full-band and NetworkManager scans list nearby APs with 0 new CP asserts; `/sys/kernel/debug/usb/fe500000.dwc3/mode` is `host` and the DWC3 xHCI root hubs are registered (Bus 3 480M, Bus 4 5000M). No external USB3 device was attached for the host-mode test; WiFi association was not attempted without AP credentials.
-            - Supersedes the earlier `x88mini-ophub-resolute-6.12.81` (no WiFi/USB3 fixes) and 7.3.11 images.
+            - Supersedes the earlier `x88mini-ophub-resolute-6.12.81` (no WiFi/USB3 fixes), `x88mini-ophub-resolute-6.12.81-r2` (no 5GHz scan-report fix) and 7.3.11 images.

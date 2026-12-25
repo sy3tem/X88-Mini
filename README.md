@@ -20,7 +20,7 @@ The workflow:
 3. calls the patched ophub action (`./ophub`) to rebuild a generic
    `Armbian_26.11.0-trunk_resolute_arm64_6.18.66.img.gz` for board `x88mini`;
 4. publishes the result to this repository's GitHub Release
-   (current tag: `x88mini-ophub-resolute-6.12.81-r2`).
+   (current tag: `x88mini-ophub-resolute-6.12.81-r3`).
 
 Kernel: **Linux 6.12.81-rk35xx-ophub** from `ophub/kernel`
 (`kernel_rk35xx`), selected via model tag `rk35xx/6.12.y` with
@@ -28,9 +28,10 @@ Kernel: **Linux 6.12.81-rk35xx-ophub** from `ophub/kernel`
 out-of-tree source is built with DKMS against the target 6.12 kernel.
 
 The earlier `x88mini-ophub-resolute-6.12.81` image (same kernel, but without
-the WiFi/USB3 fixes below) is deprecated in favour of r2.
+the WiFi/USB3 fixes below) and `...6.12.81-r2` (without the 5GHz scan-report
+fix) are superseded by r3.
 
-## Hardware fixes in r2 (2026-12-25)
+## Hardware fixes in r2/r3 (2026-12-25)
 
 The LGX6521S module in this box is an **SV6160 (non-lite)**, not an
 SV6160LITE. The SWT6621S "lite" driver needed these changes:
@@ -55,10 +56,15 @@ SV6160LITE. The SWT6621S "lite" driver needed these changes:
   channel worked, but two or more channels were misaligned and asserted
   (`BSPASSERT:mms_interface.c-969`). `skw_scan()` now sends the SV6160
   encoding.
+- **5GHz scan reports**: the SV6160 firmware's `skw_mgmt_hdr.band` does not
+  match the Lite driver's `to_nl80211_band()` assumptions; 5GHz results (e.g.
+  channel 40) were logged as `skw_event_scan_report: invalid, freq: 0,
+  channel: 40` and dropped. Add `skw_to_freq(chan)` (channel > 14 means 5GHz,
+  matching the EA6x21QX driver) and use it for scan reports and mgmt RX.
 - **Bluetooth disabled**: auto-loading `skwbt` triggers a CP assert on this
   firmware. It is blacklisted in `/etc/modprobe.d/skwbt-blacklist.conf`
   and removed from `/etc/modules-load.d/swt6621s.conf`. `skwbt.ko` is still
-  built, but Bluetooth is not available in r2.
+  built, but Bluetooth is not available in r2/r3.
 - **USB3**: DTB `/usbdrd/dwc3@fe500000` changed from `dr_mode = "otg"` to
   `dr_mode = "host"`. With `otg` the controller fell into device mode and no
   xHCI existed; with `host` xHCI registers root hubs on Bus 3 (480M) and
@@ -74,6 +80,11 @@ Hardware verification on 2026-12-25 after a reboot:
   root hubs are registered (Bus 3 480M, Bus 4 5000M). No external USB3
   device was attached during that test.
 - WiFi association was not attempted (no AP credentials were supplied).
+- After the 5GHz scan-report fix was rebuilt and the driver reloaded
+  (2026-12-25): `iw dev wlan0 scan freq 5200` returned 6 BSS (was 0), full-band
+  `iw dev wlan0 scan` returned 11 BSS (was 3), and `nmcli` listed the 5GHz WPA2
+  APs. The `skw_event_scan_report: invalid` log count dropped to 0 and
+  `UCOM BSPASSERT EVENT` stayed 0.
 
 ## Patches
 
@@ -124,7 +135,8 @@ attaches `verify-report.txt` and the `.sha256` file to the release.
   build. `x88mini-ophub-resolute-7.3.11-dtb2` and its predecessor are still on
   the Releases page only as history; do not flash them.
 - The earlier `x88mini-ophub-resolute-6.12.81` (and `...-dtb2`) release is also
-  superseded by r2: it lacks the WiFi/SV6160 and USB3 fixes.
+  superseded: it lacks the WiFi/SV6160 and USB3 fixes; r2 also lacks the 5GHz
+  scan-report fix.
 - The board profile is `x88mini`, but the kernel's DTB compatible string is
   intentionally left as the stock `rockchip,rk3528-hugsun-x88pro-ddr4-v10` for
   driver matching.
@@ -132,5 +144,5 @@ attaches `verify-report.txt` and the `.sha256` file to the release.
   X88 Mini stock image's U-Boot embeds an RK3528 EVB U-Boot DT, while ophub's
   x88pro13 bootloader embeds a Hinlink H28K U-Boot DT; if this 6.12 image still
   fails before Linux, that bootloader is the next suspect.
-- Bluetooth is not enabled in r2: `skwbt` remains blacklisted because it
+- Bluetooth is not enabled in r2/r3: `skwbt` remains blacklisted because it
   triggers a CP assert on SV6160 with this firmware. Only WiFi is fixed.

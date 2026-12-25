@@ -38232,10 +38232,10 @@ index 0000000000000000000000000000000000000000..b3b402bf0cfeae82d82c1cdd7eeeb440
 +}
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..3d005b5f9864d142612264b7d7083250765f6b40
+index 0000000000000000000000000000000000000000..1a5795ab9b3578261cede256ba6cf4b2dac51a41
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
-@@ -0,0 +1,946 @@
+@@ -0,0 +1,954 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
 +/******************************************************************************
@@ -38993,6 +38993,14 @@ index 0000000000000000000000000000000000000000..3d005b5f9864d142612264b7d7083250
 +	}
 +
 +	return band;
++}
++
++static inline int skw_to_freq(u16 chan)
++{
++	enum nl80211_band band;
++
++	band = chan > 14 ? NL80211_BAND_5GHZ : NL80211_BAND_2GHZ;
++	return ieee80211_channel_to_frequency(chan, band);
 +}
 +
 +static inline struct skw_bss_priv *skw_bss_priv(struct cfg80211_bss *bss)
@@ -61062,10 +61070,10 @@ index 0000000000000000000000000000000000000000..00439bc4e3dc40dab2c5878cc1f4d089
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..b786a87bc7f9cb0a6d81580134d31d3de640ccaa
+index 0000000000000000000000000000000000000000..b538c0dd1f548e5dfe74d95ce64de5b2acd7b132
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_msg.c
-@@ -0,0 +1,2189 @@
+@@ -0,0 +1,2188 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +/******************************************************************************
@@ -61596,7 +61604,7 @@ index 0000000000000000000000000000000000000000..b786a87bc7f9cb0a6d81580134d31d3d
 +		return -EINVAL;
 +	}
 +	skw_dump_frame((u8 *)hdr->mgmt, hdr->mgmt_len);
-+	freq = ieee80211_channel_to_frequency(hdr->chan, to_nl80211_band(hdr->band));
++	freq = skw_to_freq(hdr->chan);
 +	signal = DBM_TO_MBM(hdr->signal);
 +	fc = SKW_MGMT_SFC(hdr->mgmt->frame_control);
 +
@@ -61784,8 +61792,7 @@ index 0000000000000000000000000000000000000000..b786a87bc7f9cb0a6d81580134d31d3d
 +	struct cfg80211_bss *bss = NULL;
 +	struct ieee80211_channel *rx_channel = NULL;
 +	struct skw_mgmt_hdr *hdr = buf;
-+	int freq = ieee80211_channel_to_frequency(hdr->chan,
-+				to_nl80211_band(hdr->band));
++	int freq = skw_to_freq(hdr->chan);
 +	s32 signal = DBM_TO_MBM(hdr->signal);
 +	bool is_beacon = ieee80211_is_beacon(hdr->mgmt->frame_control);
 +

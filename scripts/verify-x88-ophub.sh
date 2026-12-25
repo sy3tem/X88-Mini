@@ -89,7 +89,7 @@ else
   bad "modules-load config missing"
 fi
 if sudo grep -Eq '^[[:space:]]*blacklist[[:space:]]+skwbt[[:space:]]*$' "$ROOT/etc/modprobe.d/skwbt-blacklist.conf" 2>/dev/null; then
-  ok "skwbt blacklisted (Bluetooth disabled in r2)"
+  ok "skwbt blacklisted (Bluetooth disabled in r2/r3)"
 else
   bad "skwbt blacklist missing"
 fi
@@ -160,6 +160,14 @@ if sudo test -d "$SRC"; then
     ok "SV6160 u16 scan channel encoding present"
   else
     bad "SV6160 u16 scan channel encoding missing"
+  fi
+  if sudo grep -Fq 'static inline int skw_to_freq(u16 chan)' "$SRC/swt6621s_wifi/skw_cfg80211.h" && \
+     sudo grep -Fq 'freq = skw_to_freq(hdr->chan);' "$SRC/swt6621s_wifi/skw_msg.c" && \
+     sudo grep -Fq 'int freq = skw_to_freq(hdr->chan);' "$SRC/swt6621s_wifi/skw_msg.c" && \
+     ! sudo grep -Fq 'to_nl80211_band(hdr->band)' "$SRC/swt6621s_wifi/skw_msg.c"; then
+    ok "SV6160 5GHz scan report frequency mapping present"
+  else
+    bad "SV6160 5GHz scan report frequency mapping missing"
   fi
 else
   bad "SWT6621S source directory missing"
