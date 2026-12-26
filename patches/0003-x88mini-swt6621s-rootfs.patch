@@ -31706,10 +31706,10 @@ index 0000000000000000000000000000000000000000..afed862a35d7be24e80e5f79d3d411fa
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..b3b402bf0cfeae82d82c1cdd7eeeb44011f940da
+index 0000000000000000000000000000000000000000..040a1fa8ff220c130871752c7c2a247d7119bb56
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
-@@ -0,0 +1,6520 @@
+@@ -0,0 +1,6519 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +/******************************************************************************
@@ -34530,7 +34530,6 @@ index 0000000000000000000000000000000000000000..b3b402bf0cfeae82d82c1cdd7eeeb440
 +		return -ENOMEM;
 +
 +	params->bandwidth = bw;
-+	params->band = band;
 +	params->center_chn1 = center_chn1;
 +	params->center_chn2 = center_chn2;
 +	params->chan_num = bss->channel->hw_value;
@@ -34905,7 +34904,7 @@ index 0000000000000000000000000000000000000000..b3b402bf0cfeae82d82c1cdd7eeeb440
 +	}
 +
 +	skw_peer_init(peer, bss->bssid, resp.peer_idx);
-+	ctx = skw_get_ctx(iface->skw, resp.lmac_id, resp.peer_idx);
++	ctx = skw_get_ctx(iface->skw, 0, resp.peer_idx);
 +	ret = skw_peer_ctx_bind(iface, ctx, peer);
 +	if (ret) {
 +		skw_cmd_unjoin(wiphy, ndev, bss->bssid, SKW_LEAVE, false);
@@ -38232,10 +38231,10 @@ index 0000000000000000000000000000000000000000..b3b402bf0cfeae82d82c1cdd7eeeb440
 +}
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..1a5795ab9b3578261cede256ba6cf4b2dac51a41
+index 0000000000000000000000000000000000000000..2be48ef5781651c10b8f716ce85b03b82cf947e4
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
-@@ -0,0 +1,954 @@
+@@ -0,0 +1,950 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
 +/******************************************************************************
@@ -38589,7 +38588,6 @@ index 0000000000000000000000000000000000000000..1a5795ab9b3578261cede256ba6cf4b2
 +	u8 center_chn1;
 +	u8 center_chn2;
 +	u8 bandwidth;
-+	u8 band;
 +	u16 beacon_interval;
 +	u16 capability;
 +	u8 bssid_index;
@@ -38604,9 +38602,6 @@ index 0000000000000000000000000000000000000000..1a5795ab9b3578261cede256ba6cf4b2
 +
 +struct skw_join_resp {
 +	u8 peer_idx;
-+	u8 lmac_id;
-+	u8 inst;
-+	u8 multicast_idx;
 +} __packed;
 +
 +struct skw_auth_param {
@@ -39012,8 +39007,8 @@ index 0000000000000000000000000000000000000000..1a5795ab9b3578261cede256ba6cf4b2
 +					 struct skw_iface *iface,
 +					 struct skw_join_resp *resp)
 +{
-+	SKW_BUG_ON(skw_lmac_bind_iface(iface->skw, iface, resp->lmac_id));
-+	iface->default_multicast = resp->multicast_idx;
++	SKW_BUG_ON(skw_lmac_bind_iface(iface->skw, iface, 0));
++	iface->default_multicast = resp->peer_idx;
 +}
 +
 +static inline void skw_startap_resp_handler(struct skw_core *skw,
@@ -40918,10 +40913,10 @@ index 0000000000000000000000000000000000000000..57999969a63026bf86bbc7b4ac247aba
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..66a92936ccb1c0984d3bfcce928fc5aa532d4ac5
+index 0000000000000000000000000000000000000000..b9286e7fa6e2f857f090f86b914d99476f993d3b
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_core.c
-@@ -0,0 +1,2697 @@
+@@ -0,0 +1,2693 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +/******************************************************************************
@@ -41636,7 +41631,6 @@ index 0000000000000000000000000000000000000000..66a92936ccb1c0984d3bfcce928fc5aa
 +
 +		desc_hdr->padding_gap = padding;
 +		desc_hdr->inst = iface->id & 0x3;
-+		desc_hdr->lmac_id = iface->lmac_id;
 +		desc_hdr->tid = tid;
 +		desc_hdr->peer_lut = peer_index;
 +		desc_hdr->frame_type = SKW_ETHER_FRAME;
@@ -43217,9 +43211,6 @@ index 0000000000000000000000000000000000000000..66a92936ccb1c0984d3bfcce928fc5aa
 +	// unregister edma channel
 +
 +	SKW_CLEAR(lmac->flags, SKW_LMAC_FLAG_ACTIVED);
-+
-+	skw_chip_dbg(skw->idx, "reset fw credit for mac:%d", lmac_id);
-+	atomic_set(&skw->hw.lmac[lmac_id].fw_credit, 0);
 +
 +	return 0;
 +}
@@ -64850,10 +64841,10 @@ index 0000000000000000000000000000000000000000..a7dacc1223f95138d56f8015828d62fa
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..ee8275d15d9f4a718c4836d569b0aef7bbbab1ca
+index 0000000000000000000000000000000000000000..a1da8c907a9aaf7f41dc55573609e53a23e4a7f3
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
-@@ -0,0 +1,2121 @@
+@@ -0,0 +1,2122 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +/******************************************************************************
@@ -66303,12 +66294,12 @@ index 0000000000000000000000000000000000000000..ee8275d15d9f4a718c4836d569b0aef7
 +	while ((skb = __skb_dequeue(rx_list))) {
 +		int msdu_offset = 0, msdu_len = 0;
 +
++		desc = (struct skw_rx_desc *)skb_pull(skb, skw->hw.rx_desc.hdr_offset);
++
 +		if (is_skw_monitor_data(skw, skb->data)) {
 +			skw_netif_monitor_rx(skw, skb);
 +			continue;
 +		}
-+
-+		desc = (struct skw_rx_desc *)skb_pull(skb, skw->hw.rx_desc.hdr_offset);
 +
 +		trace_skw_rx_data(desc->inst_id, desc->peer_idx, desc->tid,
 +				  desc->msdu_filter, desc->sn, desc->is_qos_data,
@@ -66316,7 +66307,8 @@ index 0000000000000000000000000000000000000000..ee8275d15d9f4a718c4836d569b0aef7
 +				  desc->amsdu_idx, desc->amsdu_first_idx,
 +				  desc->amsdu_last_idx, false);
 +
-+		if (desc->tid >= SKW_NR_TID) {
++		if (desc->peer_idx >= SKW_MAX_PEER_SUPPORT ||
++		    desc->tid >= SKW_NR_TID) {
 +			skw_chip_warn(skw->idx, "invlid peer: %d, tid: %d\n",
 +				desc->peer_idx, desc->tid);
 +
@@ -66977,10 +66969,10 @@ index 0000000000000000000000000000000000000000..ee8275d15d9f4a718c4836d569b0aef7
 +}
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..1fb0721a6f038e99dd74d8721da381b8f094a8d4
+index 0000000000000000000000000000000000000000..6900f8a8a4d7b3a775d1a31ff052b344029cb002
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.h
-@@ -0,0 +1,314 @@
+@@ -0,0 +1,339 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
 +/******************************************************************************
@@ -67014,11 +67006,11 @@ index 0000000000000000000000000000000000000000..1fb0721a6f038e99dd74d8721da381b8
 +#define SKW_AMSDU_FLAG_VALID              BIT(1)
 +
 +#define SKW_SDIO_RX_DESC_HDR_OFFSET       0
-+#define SKW_SDIO_RX_DESC_MSDU_OFFSET      52
-+#define SKW_USB_RX_DESC_HDR_OFFSET        52
++#define SKW_SDIO_RX_DESC_MSDU_OFFSET      0
++#define SKW_USB_RX_DESC_HDR_OFFSET        0
 +#define SKW_USB_RX_DESC_MSDU_OFFSET       0
-+#define SKW_PCIE_RX_DESC_HDR_OFFSET       44
-+#define SKW_PCIE_RX_DESC_MSDU_OFFSET      8
++#define SKW_PCIE_RX_DESC_HDR_OFFSET       0
++#define SKW_PCIE_RX_DESC_MSDU_OFFSET      0
 +
 +#ifndef ETH_P_80211_RAW
 +#define ETH_P_80211_RAW (ETH_P_ECONET + 1)
@@ -67057,52 +67049,84 @@ index 0000000000000000000000000000000000000000..1fb0721a6f038e99dd74d8721da381b8
 +} __packed;
 +
 +struct skw_rx_desc {
-+	/* word 13 */
-+	u16 eosp:1;
-+	u16 more_data:1;
-+	u16 pm:1;
-+	u16 retry_frame:1;
-+	u16 is_eof:1; //mpdu_eof_flag
-+	u16 ba_session:1;
-+	u16 resv1:1;
-+	u16 resv:1;
-+	u16 cipher:4;
-+	u16 snap_type:1;
-+	u16 vlan:1;
-+	u16 eapol:1;
-+	u16 rcv_in_ps_mode:1;
-+	u16 msdu_len;
++	u32 priv_used[2];
 +
-+	/* word 14 */
-+	u8 csum_valid:1;
-+	u8 is_ampdu:1;
-+	u8 snap_match:1;
-+	u8 is_amsdu:1;
-+	u8 is_qos_data:1;
-+	u8 amsdu_first_idx:1;
-+	u8 amsdu_last_idx:1;
-+	u8 mpdu_sniff:1;
-+	u16 csum;
++	/* word 2 */
++	u16 msdu_len;
++	u16 pkt_len;
++
++	/* word 3 & 4 */
++	u8 base_addr[5];
++	u8 msdu_offset;
++	u8 amsdu_idx;
 +	u8 msdu_filter;
 +
-+	/* word 15 */
++	/* word 5 */
++	u16 csum;
++	u8 csum_valid:1;
++	u8 rsv:7;
++
++	u8 snap_type:1;
++	u8 snap_match:1;
++	u8 vlan:1;
++	u8 eapol:1;
++	u8 ps_mode:1;
++	u8 amsdu_first_idx:1;
++	u8 first_msdu_in_buff:1;
++	u8 amsdu_last_idx:1;
++
++	/* word 6 */
 +	u16 sn:12; /* seq number */
 +	u16 frag_num:4;
-+	u16 inst_id:2; //mpdu_ra_index
-+	u16 inst_id_valid:1;
-+	u16 more_frag:1;
-+	u16 peer_idx:5;
-+	u16 peer_idx_valid:1;
-+	u16 is_mc_addr:1; //bc_mc_flag
-+	u16 first_msdu_in_buff:1;
-+	u16 tid:4;
 +
-+	/* word 16 & word17*/
-+	u8 pn[6];   //u16 msdu_len; //32:47
-+	u8 msdu_offset;
-+	u8 amsdu_idx:6;
-+	u16 need_forward:1;//da_ra_diff
-+	u16 mac_drop_frag:1;
++	u16 more_frag:1;
++	u16 need_forward:1;
++	u16 is_mc_addr:1;
++	u16 is_amsdu:1;
++	u16 is_ampdu:1;
++	u16 is_qos_data:1;
++	u16 retry_frame:1;
++	u16 tid:4;
++	u16 pm:1;
++	u16 eosp:1;
++	u16 more_data:1;
++	u16 resv:2;
++
++	/* word 7 & 8 */
++	u8 pn[6];
++	u16 credit;
++
++	/* word 9 */
++	u32 rvd8:4;
++	u32 ba_session:4;
++	u32 inst_id:2;
++	u32 inst_resv:2;
++	u32 peer_idx:5;
++	u32 peer_idx_valid:1;
++	u32 resved:14;
++
++	/* word 10 */
++	u32 rssi:11;
++	u32 rvd9:5;
++	u32 snr:6;
++	u32 rvd10:10;
++
++	/* word 11 */
++	u8 sbw:2;
++	u8 dcm:1;
++	u8 rvd11:1;
++	u8 gi_type:2;
++	u8 rvd12:1;
++	u8 mac_drop_frag:1;
++	u8 ppdu_mode:4;
++	u8 rsvd:4;
++
++	u16 data_rate:6;
++	u16 pad:2;
++	u16 agc_gain:8;
++
++	/* word 12 - 13 */
++	u32 unused[2];
 +} __packed;
 +
 +struct skw_phy_rx_desc {
@@ -67249,28 +67273,21 @@ index 0000000000000000000000000000000000000000..1fb0721a6f038e99dd74d8721da381b8
 +
 +static inline void skw_data_add_credit(struct skw_core *skw, void *data)
 +{
++	if (((struct skw_rx_desc *)data)->credit)
++		skw_add_credit(skw, 0, ((struct skw_rx_desc *)data)->credit);
 +}
 +
 +static inline bool is_skw_monitor_data(struct skw_core *skw, void *data)
 +{
-+	struct skw_sniffer_desc *desc = NULL;
++	struct skw_iface *iface;
++	struct skw_rx_desc *desc = data;
 +
-+	if (skw->hw.bus == SKW_BUS_USB)
-+		desc = (struct skw_sniffer_desc *)((u8 *)(data + 12));	//offset word0 ~ word2
-+	else if (skw->hw.bus == SKW_BUS_SDIO)
-+		desc = (struct skw_sniffer_desc *)((u8 *)(data));
-+	else if (skw->hw.bus == SKW_BUS_PCIE) //TODO
++	iface = to_skw_iface(skw, desc->inst_id);
++	if (!iface || !iface->ndev || !iface->ndev->ieee80211_ptr)
 +		return false;
 +
-+	if (!desc)
-+		return -EINVAL;
-+
-+	skw_detail("sniffer flag:%d\n", desc->sniff_flag);
-+
-+	if (desc->sniff_flag) {
-+		skw_detail("recv sniffer data, desc len:%ld\n", sizeof(struct skw_sniffer_desc));
++	if (iface->ndev->ieee80211_ptr->iftype == NL80211_IFTYPE_MONITOR)
 +		return true;
-+	}
 +
 +	return false;
 +}
@@ -68744,7 +68761,7 @@ index 0000000000000000000000000000000000000000..2f985eb5682e6289d9fbf276dd22186a
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..e652e7a54cf1db84893f810fd3f5c6b0061a5312
+index 0000000000000000000000000000000000000000..8dc864c3f3a41e30d8267dc52d4cc5ab5c70caa2
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.c
 @@ -0,0 +1,2061 @@
@@ -70222,7 +70239,7 @@ index 0000000000000000000000000000000000000000..e652e7a54cf1db84893f810fd3f5c6b0
 +
 +	skw_set_extra_hdr(skw, skw->eof_blk, skw->hw.lmac[lmac_id].lport, skw->hw.align, 0, 1);
 +	sg_set_buf(&tx_vring->sgl_dat[nents++], skw->eof_blk, skw->hw.align);
-+	tx_bytes += 512;
++	tx_bytes += skw->hw.align;
 +
 +	ret = skw->hw_pdata->hw_adma_tx(skw->hw.lmac[lmac_id].dport, tx_vring->sgl_dat, nents, tx_bytes);
 +	if (ret)
@@ -70811,10 +70828,10 @@ index 0000000000000000000000000000000000000000..e652e7a54cf1db84893f810fd3f5c6b0
 +}
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..e5fdae893551c8cb85ea431400d3f03fe0760763
+index 0000000000000000000000000000000000000000..e3593ec2ff4238e28941c6fda4f79eb3eff8611e
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_tx.h
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,147 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
 +/******************************************************************************
@@ -70888,9 +70905,7 @@ index 0000000000000000000000000000000000000000..e5fdae893551c8cb85ea431400d3f03f
 +	u16 rate:1;
 +
 +	u16 msdu_len:12;
-+	u16 lmac_id:2;
-+	u16 rsv:2;
-+	u16 eth_type;
++	u16 rsv:4;
 +
 +	/* pading for address align */
 +	u8 gap[];
@@ -70919,7 +70934,6 @@ index 0000000000000000000000000000000000000000..e5fdae893551c8cb85ea431400d3f03f
 +static inline void
 +skw_set_tx_desc_eth_type(struct skw_tx_desc_hdr *desc_hdr, u16 proto)
 +{
-+	desc_hdr->eth_type = proto;
 +}
 +
 +static inline int skw_tx_allowed(unsigned long flags)

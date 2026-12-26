@@ -169,6 +169,51 @@ if sudo test -d "$SRC"; then
   else
     bad "SV6160 5GHz scan report frequency mapping missing"
   fi
+  if ! sudo sed -n '/struct skw_join_param {/,/} __packed/p' "$SRC/swt6621s_wifi/skw_cfg80211.h" | grep -q 'u8 band;' && \
+     ! sudo grep -Fq 'params->band = band;' "$SRC/swt6621s_wifi/skw_cfg80211.c"; then
+     ok "SV6160 join_param has no extra band field"
+   else
+     bad "SV6160 join_param extra band field still present"
+   fi
+  if sudo sed -n '/struct skw_join_resp {/,/} __packed/p' "$SRC/swt6621s_wifi/skw_cfg80211.h" | grep -q 'u8 peer_idx;' && \
+     ! sudo sed -n '/struct skw_join_resp {/,/} __packed/p' "$SRC/swt6621s_wifi/skw_cfg80211.h" | grep -q 'multicast_idx'; then
+     ok "SV6160 join_resp has 1-byte peer_idx layout"
+   else
+     bad "SV6160 join_resp layout is not the 1-byte peer_idx form"
+   fi
+  if sudo grep -Fq 'u32 priv_used[2];' "$SRC/swt6621s_wifi/skw_rx.h" && \
+     sudo grep -Fq 'u16 credit;' "$SRC/swt6621s_wifi/skw_rx.h" && \
+     sudo grep -Fq 'u32 rssi:11;' "$SRC/swt6621s_wifi/skw_rx.h" && \
+     sudo grep -Fq '#define SKW_SDIO_RX_DESC_MSDU_OFFSET      0' "$SRC/swt6621s_wifi/skw_rx.h"; then
+     ok "EA6x full RX descriptor layout with zero RX offsets present"
+   else
+     bad "EA6x full RX descriptor layout with zero RX offsets missing"
+   fi
+  if sudo grep -Fq 'to_skw_iface(skw, desc->inst_id)' "$SRC/swt6621s_wifi/skw_rx.h" && \
+     ! sudo grep -Fq 'desc->sniff_flag' "$SRC/swt6621s_wifi/skw_rx.h"; then
+     ok "monitor RX detection uses inst_id/iftype"
+   else
+     bad "monitor RX detection still uses sniff_flag"
+   fi
+  if ! sudo sed -n '/struct skw_tx_desc_hdr {/,/} __packed/p' "$SRC/swt6621s_wifi/skw_tx.h" | grep -Eq 'lmac_id|eth_type' && \
+     ! sudo grep -Fq 'desc_hdr->lmac_id = iface->lmac_id;' "$SRC/swt6621s_wifi/skw_core.c" && \
+     ! sudo grep -Fq 'desc_hdr->eth_type = proto;' "$SRC/swt6621s_wifi/skw_tx.h"; then
+     ok "EA6x 4-byte TX descriptor layout present"
+   else
+     bad "TX descriptor still has lite-only lmac_id/eth_type fields"
+   fi
+  if sudo grep -Fq 'tx_bytes += skw->hw.align;' "$SRC/swt6621s_wifi/skw_tx.c" && \
+     ! sudo grep -Fq 'tx_bytes += 512;' "$SRC/swt6621s_wifi/skw_tx.c"; then
+     ok "TX vring EOF length uses hw.align in tx_bytes"
+   else
+     bad "TX vring EOF length uses hard-coded 512"
+   fi
+  if sudo grep -Fq 'skw_add_credit(skw, 0, ((struct skw_rx_desc *)data)->credit);' "$SRC/swt6621s_wifi/skw_rx.h" && \
+     ! sudo grep -Fq 'atomic_set(&skw->hw.lmac[lmac_id].fw_credit, 0);' "$SRC/swt6621s_wifi/skw_core.c"; then
+     ok "RX descriptor credit reclaim present and fw_credit preserved on unbind"
+   else
+     bad "RX descriptor credit reclaim missing or fw_credit still cleared on unbind"
+   fi
 else
   bad "SWT6621S source directory missing"
 fi

@@ -20,7 +20,7 @@ The workflow:
 3. calls the patched ophub action (`./ophub`) to rebuild a generic
    `Armbian_26.11.0-trunk_resolute_arm64_6.18.66.img.gz` for board `x88mini`;
 4. publishes the result to this repository's GitHub Release
-   (current tag: `x88mini-ophub-resolute-6.12.81-r3`).
+   (current tag: `x88mini-ophub-resolute-6.12.81-r4`).
 
 Kernel: **Linux 6.12.81-rk35xx-ophub** from `ophub/kernel`
 (`kernel_rk35xx`), selected via model tag `rk35xx/6.12.y` with
@@ -28,8 +28,9 @@ Kernel: **Linux 6.12.81-rk35xx-ophub** from `ophub/kernel`
 out-of-tree source is built with DKMS against the target 6.12 kernel.
 
 The earlier `x88mini-ophub-resolute-6.12.81` image (same kernel, but without
-the WiFi/USB3 fixes below) and `...6.12.81-r2` (without the 5GHz scan-report
-fix) are superseded by r3.
+the WiFi/USB3 fixes below), `...6.12.81-r2` (without the 5GHz scan-report
+fix), and `...6.12.81-r3` (no working WiFi association / 4-way handshake) are
+superseded by r4.
 
 ## Hardware fixes in r2/r3 (2026-12-25)
 
@@ -61,14 +62,63 @@ SV6160LITE. The SWT6621S "lite" driver needed these changes:
   channel 40) were logged as `skw_event_scan_report: invalid, freq: 0,
   channel: 40` and dropped. Add `skw_to_freq(chan)` (channel > 14 means 5GHz,
   matching the EA6x21QX driver) and use it for scan reports and mgmt RX.
-- **Bluetooth disabled**: auto-loading `skwbt` triggers a CP assert on this
+- **Bluetooth disabled (r2/r3/r4)**: auto-loading `skwbt` triggers a CP assert on this
   firmware. It is blacklisted in `/etc/modprobe.d/skwbt-blacklist.conf`
   and removed from `/etc/modules-load.d/swt6621s.conf`. `skwbt.ko` is still
-  built, but Bluetooth is not available in r2/r3.
+  built, but Bluetooth is not available in r2/r3/r4.
 - **USB3**: DTB `/usbdrd/dwc3@fe500000` changed from `dr_mode = "otg"` to
   `dr_mode = "host"`. With `otg` the controller fell into device mode and no
   xHCI existed; with `host` xHCI registers root hubs on Bus 3 (480M) and
   Bus 4 (5000M).
+
+## WiFi association fixes in r4 (2026-12-26)
+
+The SV6160 non-lite firmware also uses EA6x21QX wire formats for the
+association and data paths, not the lite-driver layouts:
+
+- **join parameter layout**: remove the extra `u8 band` after `bandwidth` in
+  `struct skw_join_param` (it shifted every following field by one byte and
+  made the firmware reject every join with ack status 2).
+- **join response layout**: `struct skw_join_resp` is one byte (`peer_idx`);
+  bind lmac 0, set `default_multicast = peer_idx`, and look up the peer ctx
+  on lmac 0.  (The lite struct also had `lmac_id`, `inst` and `multicast_idx`.)
+- **RX descriptor**: use the full 56-byte EA6x `struct skw_rx_desc`
+  (`priv_used[2]`, `msdu_len` from word 2, `credit`, `rssi`, ...), and set all
+  RX descriptor offsets to 0.  The lite struct was only the trailing
+  word-13..17 subset and the SDIO MSDU offset of 52 caused garbage
+  `inst_id`/`peer_idx`/`tid` fields — EAPOL never reached `wpa_supplicant`.
+- **monitor RX false positive**: `is_skw_monitor_data()` must look at
+  `desc->inst_id -> vif iftype == MONITOR` (after pulling the RX desc), not
+  at the unrelated `skw_sniffer_desc.sniff_flag`.  The old check swallowed
+  normal data and logged `skw_netif_monitor_rx: iface not valid`; null checks
+  for `iface->ndev` / `ieee80211_ptr` are kept.
+- **TX descriptor layout**: `struct skw_tx_desc_hdr` ends at
+  `msdu_len:12; rsv:4` (4 bytes); the lite-only `lmac_id:2`, `rsv:2` and
+  `u16 eth_type` fields are removed (the extra 2 bytes broke EAPOL M2/M4).
+- **TX credit accounting**: reclaim `desc->credit` from every RX data
+  descriptor in `skw_data_add_credit()` (the lite version was empty).  Also
+  remove the lite-only `fw_credit = 0` reset in `skw_lmac_unbind_iface()`:
+  after the initial 60 startup credits were spent, a disconnect zeroed the
+  credits and every subsequent rejoin had `credit[0] == 0`, so ARP/NDP/
+  DHCPv6 data could not be transmitted even though the 4-way handshake
+  (which uses the command path) succeeded.
+
+## WiFi hardware verification in r4 (2026-12-26)
+
+- After a DKMS rebuild + module reload, association to a 5GHz WPA2 network
+  completes: `wpa_supplicant` reaches `4WAY_HANDSHAKE`, receives M3, sends
+  M4, logs `WPA: Key negotiation completed ... [PTK=CCMP GTK=CCMP]` and
+  `CTRL-EVENT-CONNECTED`; DHCP4 gives a lease.
+- With the credit fixes, the same connection passes IPv4 ping to the LAN
+  gateway and a public host, IPv6 ping to a public IPv6 host, and an IPv6
+  HTTPS request (`curl -6` returns HTTP 200).  No new `hw_adma_tx fail`,
+  `BSPASSERT` or kernel Oops occurs.
+- `nmcli connection down/up` (WiFi reconnect without reloading the driver)
+  keeps `credit[0]` nonzero (e.g. 71 → 60), restores global IPv6 addresses
+  and the IPv6 default route within ~2 seconds, and IPv4/IPv6 ping plus
+  IPv6 curl succeed again.  Before these fixes a reconnect left
+  `credit[0] == 0`, which looked like “IPv6 not obtained” because ARP/NDP
+  could no longer be sent.
 
 Hardware verification on 2026-12-25 after a reboot:
 
@@ -79,7 +129,7 @@ Hardware verification on 2026-12-25 after a reboot:
 - `/sys/kernel/debug/usb/fe500000.dwc3/mode` is `host`; the DWC3 xHCI
   root hubs are registered (Bus 3 480M, Bus 4 5000M). No external USB3
   device was attached during that test.
-- WiFi association was not attempted (no AP credentials were supplied).
+- WiFi association was not yet tested in r2/r3.
 - After the 5GHz scan-report fix was rebuilt and the driver reloaded
   (2026-12-25): `iw dev wlan0 scan freq 5200` returned 6 BSS (was 0), full-band
   `iw dev wlan0 scan` returned 11 BSS (was 3), and `nmcli` listed the 5GHz WPA2
@@ -144,5 +194,5 @@ attaches `verify-report.txt` and the `.sha256` file to the release.
   X88 Mini stock image's U-Boot embeds an RK3528 EVB U-Boot DT, while ophub's
   x88pro13 bootloader embeds a Hinlink H28K U-Boot DT; if this 6.12 image still
   fails before Linux, that bootloader is the next suspect.
-- Bluetooth is not enabled in r2/r3: `skwbt` remains blacklisted because it
+- Bluetooth is not enabled in r2/r3/r4: `skwbt` remains blacklisted because it
   triggers a CP assert on SV6160 with this firmware. Only WiFi is fixed.
