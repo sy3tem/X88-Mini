@@ -31706,10 +31706,10 @@ index 0000000000000000000000000000000000000000..afed862a35d7be24e80e5f79d3d411fa
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..040a1fa8ff220c130871752c7c2a247d7119bb56
+index 0000000000000000000000000000000000000000..4e1781b9948aec829af98f3daf8d83f4b90d1c32
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.c
-@@ -0,0 +1,6519 @@
+@@ -0,0 +1,6509 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +/******************************************************************************
@@ -33892,7 +33892,7 @@ index 0000000000000000000000000000000000000000..040a1fa8ff220c130871752c7c2a247d
 +	}
 +}
 +
-+static int skw_desc_get_rx_rate(struct skw_core *skw, struct skw_rate *rate, u8 bw, u8 mode, u8 gi,
++int skw_desc_get_rx_rate(struct skw_core *skw, struct skw_rate *rate, u8 bw, u8 mode, u8 gi,
 +		    u8 nss, u8 dcm, u16 data_rate)
 +{
 +	u16 skw_supp_bs_rate[] = {
@@ -34045,16 +34045,6 @@ index 0000000000000000000000000000000000000000..040a1fa8ff220c130871752c7c2a247d
 +	if (ctx->peer) {
 +		ctx->peer->tx.rssi = sinfo->signal;
 +
-+		skw_hex_dump("get_sta_rx_rate:", &get_sta_resp.rx_rate,
-+			sizeof(get_sta_resp.rx_rate), false);
-+
-+		skw_desc_get_rx_rate(skw, &ctx->peer->rx.rate, get_sta_resp.rx_rate.bw,
-+			get_sta_resp.rx_rate.ppdu_mode,
-+			skw_desc_gi_to_skw_gi(get_sta_resp.rx_rate.gi_type,
-+				get_sta_resp.rx_rate.ppdu_mode),
-+			skw_desc_nss_to_nss_num(get_sta_resp.rx_rate.nss),
-+			get_sta_resp.rx_rate.dcm,
-+			get_sta_resp.rx_rate.data_rate);
 +		skw_set_rate_info(&ctx->peer->rx.rate, &sinfo->rxrate);
 +
 +		sinfo->filled |= SKW_COMPAT_RX_BITRATE;
@@ -38231,10 +38221,10 @@ index 0000000000000000000000000000000000000000..040a1fa8ff220c130871752c7c2a247d
 +}
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..2be48ef5781651c10b8f716ce85b03b82cf947e4
+index 0000000000000000000000000000000000000000..b1b9f88b72b86013944653be10084665e7267254
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_cfg80211.h
-@@ -0,0 +1,950 @@
+@@ -0,0 +1,937 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
 +/******************************************************************************
@@ -38724,21 +38714,6 @@ index 0000000000000000000000000000000000000000..2be48ef5781651c10b8f716ce85b03b8
 +	SKW_RATE_INFO_BW_HE_RU = 15,
 +};
 +
-+struct skw_rx_rate_desc {
-+	u8 ppdu_mode;
-+	u8 data_rate;
-+	u8 nss;
-+	u8 bw;
-+	u8 gi_type;
-+	u8 ru;
-+	u8 dcm;
-+	u8 msdu_filter;
-+	u8 retry_frame;
-+	u8 data_snr;
-+	u16 data_rssi;
-+	u16 resv1;
-+} __packed;
-+
 +struct skw_get_sta_resp {
 +	struct skw_rate tx_rate;
 +	s8 signal;
@@ -38747,10 +38722,12 @@ index 0000000000000000000000000000000000000000..2be48ef5781651c10b8f716ce85b03b8
 +	u32 tx_failed;
 +	u16 filter_cnt[35];
 +	u16 filter_drop_offload_cnt[35];
-+	struct skw_rx_rate_desc rx_rate;
 +	u8 tx_percent;
 +	u8 rx_percent;
 +} __packed;
++
++int skw_desc_get_rx_rate(struct skw_core *skw, struct skw_rate *rate, u8 bw,
++			 u8 mode, u8 gi, u8 nss, u8 dcm, u16 data_rate);
 +
 +struct skw_roc_param {
 +	u8 enable;
@@ -64832,10 +64809,10 @@ index 0000000000000000000000000000000000000000..a7dacc1223f95138d56f8015828d62fa
 +#endif
 diff --git a/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..a1da8c907a9aaf7f41dc55573609e53a23e4a7f3
+index 0000000000000000000000000000000000000000..7905a6db288dce7ecace010e2a9176a87fc8b76d
 --- /dev/null
 +++ b/build-armbian/armbian-files/different-files/x88mini/rootfs/usr/src/swt6621s-1.1.0/src/swt6621s_wifi/skw_rx.c
-@@ -0,0 +1,2122 @@
+@@ -0,0 +1,2126 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +/******************************************************************************
@@ -65943,6 +65920,10 @@ index 0000000000000000000000000000000000000000..a1da8c907a9aaf7f41dc55573609e53a
 +		kfree_skb(skb);
 +		return;
 +	}
++
++	skw_desc_get_rx_rate(skw, &peer->rx.rate, desc->sbw, desc->ppdu_mode,
++			     skw_desc_gi_to_skw_gi(desc->gi_type, desc->ppdu_mode),
++			     1, desc->dcm, desc->data_rate);
 +
 +	entry->peer->rx.bytes += skb->len;
 +	entry->peer->rx.pkts++;

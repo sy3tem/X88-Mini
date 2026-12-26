@@ -222,6 +222,14 @@ if sudo test -d "$SRC"; then
    else
      bad "BA action layout still uses lite-only lmac_id fields"
    fi
+  if ! sudo grep -Fq 'struct skw_rx_rate_desc' "$SRC/swt6621s_wifi/skw_cfg80211.h" && \
+     ! sudo grep -Fq 'get_sta_resp.rx_rate' "$SRC/swt6621s_wifi/skw_cfg80211.c" && \
+     sudo grep -Fq 'skw_set_rate_info(&ctx->peer->rx.rate, &sinfo->rxrate);' "$SRC/swt6621s_wifi/skw_cfg80211.c" && \
+     sudo grep -Fq 'skw_desc_get_rx_rate(skw, &peer->rx.rate, desc->sbw, desc->ppdu_mode,' "$SRC/swt6621s_wifi/skw_rx.c"; then
+     ok "RX rate reported from EA RX descriptor (no lite get_sta rx_rate)"
+   else
+     bad "RX rate still uses lite get_sta rx_rate or per-RX update missing"
+   fi
 else
   bad "SWT6621S source directory missing"
 fi

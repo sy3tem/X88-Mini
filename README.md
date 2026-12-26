@@ -110,6 +110,15 @@ association and data paths, not the lite-driver layouts:
   `skw_event_ba_action: diferent lmac id ... ba lmac id:4` error (the value
   4 was actually the firmware's EA peer_idx) and aligns BA setup/aggregation
   with the non-lite firmware.
+- **RX rate reporting**: the non-lite GET_STA response is 158 bytes and has
+  no lite-only `struct skw_rx_rate_desc rx_rate`; our old 172-byte read
+  produced `SKW_CMD_GET_STA expect len: 172, recv len: 158` and
+  `skw_desc_get_rx_rate: illegal 11B_SHORT`, so `iw link` showed
+  `rx bitrate: (unknown)`.  Remove `rx_rate` from `skw_get_sta_resp`,
+  report the stored `peer->rx.rate` in `skw_get_station`, and update it per
+  RX descriptor in `skw_ampdu_reorder()` with `skw_desc_get_rx_rate()` using
+  `desc->sbw/ppdu_mode/gi_type/dcm/data_rate` (nss 1), matching the
+  `skw_desc_get_rx_rate` call inside Android's EA `skw.ko` RX reorder path.
 
 ## WiFi hardware verification in r4 (2026-12-26)
 
@@ -124,7 +133,10 @@ association and data paths, not the lite-driver layouts:
   `skw_event_ba_action` mismatch count is 0 across a clean reboot; with the
   Ethernet cable unplugged, `wlan0` auto-connected by itself on 5GHz and
   carried all IPv4/IPv6 traffic.  Link signal measured -25..-26 dBm and TX
-  rate 68.8..86.0 Mbps (HE-MCS5..7) while sampled.
+  rate 68.8..86.0 Mbps (HE-MCS5..7) while sampled.  After the RX-rate fix,
+  `iw dev wlan0 link` reports `rx bitrate: 286.7 MBit/s 40MHz HE-MCS 11
+  HE-NSS 1`; both the GET_STA length warning and `illegal 11B_SHORT` count
+  are 0.
 - `nmcli connection down/up` (WiFi reconnect without reloading the driver)
   keeps `credit[0]` nonzero (e.g. 71 → 60), restores global IPv6 addresses
   and the IPv6 default route within ~2 seconds, and IPv4/IPv6 ping plus
