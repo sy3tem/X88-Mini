@@ -214,6 +214,14 @@ if sudo test -d "$SRC"; then
    else
      bad "RX descriptor credit reclaim missing or fw_credit still cleared on unbind"
    fi
+  if ! sudo sed -n '/struct skw_ba_action {/,/} __packed/p' "$SRC/swt6621s_wifi/skw_msg.h" | grep -q 'lmac_id' && \
+     ! sudo grep -Fq 'ba->lmac_id' "$SRC/swt6621s_wifi/skw_msg.c" && \
+     sudo grep -Fq 'ctx = &skw->hw.lmac[iface->lmac_id].peer_ctx[ba->peer_idx];' "$SRC/swt6621s_wifi/skw_msg.c" && \
+     ! sudo grep -Fq 'tx_ba.lmac_id' "$SRC/swt6621s_wifi/skw_core.c"; then
+     ok "EA6x 8-byte BA action layout and iface-lmac ctx lookup present"
+   else
+     bad "BA action layout still uses lite-only lmac_id fields"
+   fi
 else
   bad "SWT6621S source directory missing"
 fi

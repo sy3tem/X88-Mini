@@ -102,6 +102,14 @@ association and data paths, not the lite-driver layouts:
   credits and every subsequent rejoin had `credit[0] == 0`, so ARP/NDP/
   DHCPv6 data could not be transmitted even though the 4-way handshake
   (which uses the command path) succeeded.
+- **BA action layout**: `struct skw_ba_action` also had lite-only
+  `lmac_id`/`resv[3]` fields (13 bytes).  Use the EA6x 8-byte layout
+  (`action, peer_idx, tid, status_code, ssn, win_size`), drop the
+  `tx_ba.lmac_id` assignments, and look up the peer ctx with
+  `iface->lmac_id`.  This fixes the remaining
+  `skw_event_ba_action: diferent lmac id ... ba lmac id:4` error (the value
+  4 was actually the firmware's EA peer_idx) and aligns BA setup/aggregation
+  with the non-lite firmware.
 
 ## WiFi hardware verification in r4 (2026-12-26)
 
@@ -112,7 +120,11 @@ association and data paths, not the lite-driver layouts:
 - With the credit fixes, the same connection passes IPv4 ping to the LAN
   gateway and a public host, IPv6 ping to a public IPv6 host, and an IPv6
   HTTPS request (`curl -6` returns HTTP 200).  No new `hw_adma_tx fail`,
-  `BSPASSERT` or kernel Oops occurs.
+  `BSPASSERT` or kernel Oops occurs.  After the BA-action layout fix the
+  `skw_event_ba_action` mismatch count is 0 across a clean reboot; with the
+  Ethernet cable unplugged, `wlan0` auto-connected by itself on 5GHz and
+  carried all IPv4/IPv6 traffic.  Link signal measured -25..-26 dBm and TX
+  rate 68.8..86.0 Mbps (HE-MCS5..7) while sampled.
 - `nmcli connection down/up` (WiFi reconnect without reloading the driver)
   keeps `credit[0]` nonzero (e.g. 71 → 60), restores global IPv6 addresses
   and the IPv6 default route within ~2 seconds, and IPv4/IPv6 ping plus
